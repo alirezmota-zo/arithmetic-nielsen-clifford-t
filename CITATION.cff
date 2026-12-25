@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the manuscript."
+title: "Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+repository-code: "https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t"
+url: "https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t"
+license: CC-BY-4.0
+keywords:
+  - quantum information
+  - exact Clifford+T circuits
+  - LOCC
+  - majorization
+  - separable operations
+  - arithmetic lattices
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in manuscript."
+  url: "https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t"

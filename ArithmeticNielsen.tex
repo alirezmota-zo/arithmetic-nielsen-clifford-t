@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathcal R}
+\newcommand{\RF}{\mathcal R_0}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\title{Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure}
+\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nielsen's majorization theorem characterizes deterministic bipartite pure-state conversion by unrestricted local operations and classical communication. Exact arithmetic gate restrictions change this order even when all majorization inequalities are strict. For the Clifford--$T$ coefficient ring we prove a reduced-Gram ideal monotone under arbitrary complete separable product instruments. Explicit two-qubit examples satisfy strict majorization in both real embeddings and even identical localized coefficient Smith divisors, but violate this ideal monotone. In the strict interior we give exact, terminating decision procedures for one-way local conversion and for separable conversion of full-rank states. Both reduce archimedean positivity to membership in an arithmetic module; the former uses a finite unitary residue group, the latter a finite family of local $p$-adic residue questions. For arbitrary full-rank two-qubit states in the strict interior, we prove that unrestricted finite LOCC, one-way LOCC and separable conversion coincide and are equivalent to two elementary ideal divisibilities. The proof combines local unitary frames with strong approximation. On the equal-spectrum boundary, we give terminating decisions for separable conversion via local field feasibility and for one-way LOCC via CM $S$-unit equations and finite residue groups. Together with singular-target cases this decides both models for every normalized two-qubit pair. For unimodular sources in arbitrary qubit dimension a closed Pauli-coordinate criterion also covers singular targets. On the unrestricted two-way equal-spectrum boundary we prove a stable rectangular-code equivalence and derive a finite projective lattice-state enumeration, with an ideal-budget recursion that terminates by Dickson's lemma. Hence finite deterministic exact LOCC with arbitrary clean local ancillas is decidable for every normalized two-qubit pair. An explicit equal-spectrum two-qubit pair admits a complete six-branch ring SEP instrument but no finite exact LOCC protocol, even with arbitrary clean local ancillas. A strict-interior four-dimensional pair passes both elementary ideal tests yet fails one-way conversion in both orientations. The higher-dimensional general classification remains open.
+\end{abstract}
+\section{Introduction}
+A pure bipartite state can be represented by its normalized coefficient matrix. Over the complex numbers the deterministic LOCC order is entirely spectral \cite{nielsen}; over a fixed arithmetic gate ring, singular values remain necessary but do not capture the integral restrictions on Kraus matrices. Exact Clifford--$T$ synthesis \cite{giles} provides a natural setting in which to separate the two questions. The ordinary majorization order is not modified: rather, the allowed implementations are restricted. In the unrestricted complex model Lo and Popescu \cite{lopopescu} give a one-way reduction of pure-state entanglement manipulation. That reduction does not ensure that its operations have entries in the gate ring, and is not used here. On the arithmetic side, Parzanchevski and Sarnak \cite{supergolden} use strong approximation and quaternionic arithmetic to navigate one-qubit unitary gate groups; Evra and Parzanchevski \cite{qutritgates} investigate arithmeticity and Bruhat--Tits tree actions for qutrit gate groups. These concern unitary generation and approximation, rather than exact deterministic conversion by branching local instruments. Our tree reduction instead tracks local row lattices at odd primes together with scalar ideal budgets and exact terminal reachability.
+
+We study three nested models: finite one-way LOCC, finite arbitrary LOCC, and finite separable product instruments (SEP), all exact. The central phenomenon is that a target reduced density can become scalar modulo an odd prime even when its complex spectrum is highly nonuniform. Complete instruments then force the source reduced density to obey the same congruence. This is not a statement about a convenient Schmidt basis or a particular protocol. It applies also to arbitrary product Kraus implementations.
+
+The main results are as follows.
+\begin{itemize}
+\item A local centered reduced-Gram monotone (Theorem~\ref{thm:content}), and strict-interior counterexamples with identical odd-place Smith divisors.
+\item A strict-interior arithmetic module criterion and terminating decision algorithm for one-way LOCC (Theorem~\ref{thm:oneway}).
+\item A full, rather than relative, interior theorem for successful product effects, giving a strict-interior SEP module criterion and a terminating decision procedure by local field methods (Theorems~\ref{thm:sep}, \ref{thm:decision}).
+\item A complete strict-interior two-qubit ideal classification without the unimodular-source assumption (Theorem~\ref{thm:qubit}), and decision procedures for all normalized two-qubit SEP and one-way LOCC conversion, including the equal-spectrum boundary (Theorems~\ref{thm:equalsep} and \ref{thm:equaloneway}).
+\item A terminating decision procedure for unrestricted finite two-qubit LOCC with arbitrary local ancillas, through stable code equivalence, local lattice trees and an exact ideal-budget recursion (Theorem~\ref{thm:full-locc}).
+\item An elementary ideal characterization of unrestricted finite LOCC for unimodular sources in arbitrary qubit dimension (Theorem~\ref{thm:unimod}). The necessary condition already holds for SEP; sufficiency is realized by one-way LOCC.
+\item An explicit separation of ring SEP from arbitrary finite exact LOCC on the nonuniform equal-spectrum qubit boundary, and a strict-interior dimension-four obstruction to one-way conversion despite both elementary ideal tests (Propositions~\ref{prop:sep_not_locc} and \ref{prop:d4strict}).
+\end{itemize}
+At equality facets positivity cannot in general be separated from the arithmetic module. We record a related equal-determinant Gram-similarity obstruction and an unequal-entropy active-facet example. The equal-spectrum qubit boundary admits separate decision procedures for SEP, one-way LOCC and unrestricted finite LOCC. The last decision requires the rectangular-code and lattice reachability arguments; we do not infer it from SEP.
+
+\section{Arithmetic model and classical inputs}
+Let
+\begin{gather*}
+ \omega=e^{\pi i/4},\qquad K=\mathbb Q(\omega)=\mathbb Q(\sqrt2,i),\qquad
+ F=\mathbb Q(\sqrt2),\\
+ \R=\mathbb Z[\omega,1/2]=\RF[i],\qquad
+ \RF=\mathbb Z[\sqrt2,1/2].
+\end{gather*}
+A bar denotes complex conjugation, $*$ conjugate transpose, and $T$ transpose. The two embeddings of $F$ extend to $K$ fixing $i$ and commuting with bar. We call a scalar of $F$ totally positive if its two real embeddings are positive. We work with equal local dimensions $d=2^n$, $n\ge1$, square coefficient matrices $X,Y\in M_d(\R)$ and $\tr X^*X=\tr Y^*Y=1$. Set $G_X=X^*X$. The other reduced Gram is $XX^*$. Both norm identities persist at the other embedding. Strict majorization means
+\[
+ \sum_{j=1}^k\lambda_j(G_X^\sigma)<\sum_{j=1}^k\lambda_j(G_Y^\sigma)
+ \quad(1\le k<d)
+\]
+for each embedding $\sigma$, eigenvalues in decreasing order. Without the strictness condition ordinary majorization uses $\le$. The ordinary complex theorem is Nielsen's \cite{nielsen}; the orbit characterization of Hermitian majorization is the usual convex unitary-orbit theorem \cite{uhlmann,bhatia}.
+
+A finite exact ring SEP instrument has product Kraus matrices $A_j,B_j\in M_d(\R)$ satisfying
+\begin{equation}\label{eq:comp}
+ \sum_j A_j^*A_j\otimes B_j^*B_j=I\otimes I,
+ \qquad A_jXB_j^T=c_jY.
+\end{equation}
+The scalar $c_j$ lies in $\R$: the coordinates of $Y$ generate the unit ideal by its norm identity. Zero outcomes are permitted. Every finite exact Clifford--$T$ LOCC tree, refined to its product Kraus leaves, yields such an instrument. Clean local ancillas and computational-basis outcomes/discards can be absorbed in the refined rectangular maps, whose composite leaves act on the designated input and output dimensions. Because a sum of positive rank-one operators has rank one only when all its vectors lie on that ray, deterministic pure output requires the displayed branch equations. Conversely an arbitrary SEP family need not be LOCC.
+
+We use three elementary arithmetic facts. The integer ring of $K$ is $\mathbb Z[\omega]$; it is principal, for its Minkowski bound is less than $3$ and the unique prime above $2$ is principal (generated by $1-\omega$). Localization preserves principality. The ring $\RF$ is principal as well: rounding coefficients in the basis $1,\sqrt2$ gives norm-Euclidean division in $\mathbb Z[\sqrt2]$. Both $\RF$ and $K$ are dense diagonally at their two archimedean embeddings, by independent approximation of the rational or dyadic coefficients in these bases. The totally positive units of $\RF$ are norms of units of $\R$: the unit generators $\sqrt2$, $1+\sqrt2$, together with sign, give a totally positive subgroup generated by $2$ and $2+\sqrt2$ (inverses allowed); these are respectively the norms of $\sqrt2$ and $1+\omega$. Here the fundamental unit $1+\sqrt2$ follows from the usual Pell-unit calculation (no positive unit strictly between $1$ and $1+\sqrt2$ with conjugate $\pm 1/u$).
+
+For clarity, a rank-one orthogonal projector over $\R$ has a unit vector representative in $\R$. Choose a primitive integral generator $v$ of its range line by principality. The entries of $v$ generate the unit ideal, as do their conjugates, so the entry integrality of $vv^*/(v^*v)$ forces $(v^*v)^{-1}\in\R$. The positive unit $v^*v$ is totally positive and can be removed by a norm unit as above.
+
+\begin{lemma}[Exact local instruments]\label{lem:isometry}
+A finite ring Kraus stack $V=(K_1^T,\ldots,K_m^T)^T$ with $V^*V=I$ is realizable by exact Clifford--$T$ gates with clean ancillas and a computational-basis outcome register.
+\end{lemma}
+\begin{proof}
+Pad label and output registers to power-of-two dimension. Apply the unit-column reductions of Giles and Selinger \cite{giles} successively in unused coordinates, preserving earlier columns. This extends the stack to a unitary over $\R$, synthesizable with clean ancilla by their exact synthesis theorem. Measuring the label realizes the stack. This is an application of their theorem, not a new synthesis result.
+\end{proof}
+
+\section{The centered Gram obstruction}
+For a Hermitian matrix $G$ and scalar $s$, write $J_s(G)$ for the ideal generated by entries of $G-sI$, in the indicated coefficient ring.
+\begin{theorem}[Local Gram content]\label{thm:content}
+Let $X,Y$ be full rank and suppose \eqref{eq:comp} holds. At any odd prime ideal $P$ of $\R$ for which $Y,Y^*$ are invertible over $\R_P$, and every $s\in\R_P$,
+\[
+ J_s(G_X)\subseteq J_s(G_Y)
+ \quad\text{in }\R_P.
+\]
+The same conclusion holds on the opposite reduced side. In particular, globally
+\[
+ J(G_X)\subseteq J(G_Y),\qquad J(G)=J_{1/d}(G).
+\]
+\end{theorem}
+\begin{proof}
+Put $p_j=c_j\bar c_j$. Completeness and normalization give $\sum_jp_j=1$. Applying \eqref{eq:comp} to the coefficient array and multiplying by $X^*$ gives
+\[
+ E_j=X^*A_j^* A_jX(B_j^*B_j)^T,\qquad \sum_jE_j=G_X.
+\]
+A zero branch has $E_j=0$. Otherwise $A_j,B_j$ are invertible over $K$ and the adjoint branch equation implies
+\[
+ \bar c_j\bar B_j^{-1}=X^*A_j^*(Y^*)^{-1}.
+\]
+The exact centered factorization is
+\begin{equation}\label{eq:center}
+ E_j-sp_j I=c_j X^*A_j^*(Y^*)^{-1}(G_Y-sI)\bar B_j.
+\end{equation}
+Every factor outside the center is locally integral, even at a prime not fixed by conjugation. Thus each entry belongs to $J_s(G_Y)$, and summation proves the inclusion. Transpose the coefficient matrices for the opposite side. For the global claim take $s=1/d$; at any odd prime where the target centered ideal is proper, $G_Y$ reduces to an invertible scalar, so both $Y$ and $Y^*$ are locally invertible. At other primes the inclusion is automatic. If $G_Y=I/d$ identically the same factorization gives $G_X=I/d$ directly.
+\end{proof}
+
+\begin{proposition}[Strict majorization and identical Smith data do not suffice]\label{prop:strict}
+There exist normalized full-rank two-qubit ring states with strict majorization at both embeddings, identical localized coefficient Smith divisors at every odd prime, yet no deterministic ring SEP conversion.
+\end{proposition}
+\begin{proof}
+Take
+\[
+ X=\frac14\begin{pmatrix}-3-i&-2\\0&1-i\end{pmatrix},\qquad
+ Y=\frac14\begin{pmatrix}-3-2i&-1\\i&1\end{pmatrix}.
+\]
+Both squared Frobenius norms are one. Their determinants are $(-4+2i)/16$ and $(-3-i)/16$, associated by the ring unit $(1+i)/2$. Both have a unit entry, hence identical Smith data. The squared determinants are $20/256>10/256$. For trace-one dimension two the larger eigenvalue is $(1+\sqrt{1-4\det G})/2$, so the only proper majorization inequality is strict. All coefficients are Gaussian dyadic, fixed by the second embedding. Yet
+\[
+ G_X=\frac1{16}\begin{pmatrix}10&6-2i\\6+2i&6\end{pmatrix},
+ \quad
+ G_Y=\frac1{16}\begin{pmatrix}14&3-3i\\3+3i&2\end{pmatrix}.
+\]
+At each prime over $3$, the target is scalar modulo the prime, with scalar $2/16=1/2$ in that residue field. The source diagonal difference is nonzero there. Theorem~\ref{thm:content} excludes conversion.
+\end{proof}
+
+A unimodular-source example is
+\[
+ X_7=\frac18\begin{pmatrix}-6-2i&-2-2i\\-2-2i&-2+2i\end{pmatrix},
+ \quad Y_7=\frac18\begin{pmatrix}-6-4i&-1\\-1&-1+3i\end{pmatrix}.
+\]
+Both norm squares are one; $\det X_7=(1-i)/4$ is a unit and $\det Y_7=(17-14i)/64$ has strictly smaller squared modulus ($485/4096<1/8$). Ordinary Smith divisibility holds at all odd primes. The target $Y_7Y_7^*$ has numerator diagonal $53,11$ and off-diagonal $7+7i$ over $64$; modulo a prime above $7$ this is $I/2$. The source diagonals are $48,16$ over $64$, distinct modulo $7$. Again even SEP is excluded.
+
+\section{Positivity and exact finite catalogues}
+\begin{lemma}[Total-positive squares]\label{lem:squares}
+Every totally positive $r=a+b\sqrt2\in\RF$ is a finite sum of squares in $\RF$.
+\end{lemma}
+\begin{proof}
+Choose dyadic $B>0$ close to $a/4$ such that $A=a-2B>0$ and $AB>b^2/4$, possible since $a^2>2b^2$. The real symmetric dyadic matrix
+$M=\left(\begin{smallmatrix}A&b/2\\b/2&B\end{smallmatrix}\right)$ is positive definite. Choose $\delta>0$ small enough that $M-\delta I$ is positive definite. A dyadic matrix $V$ sufficiently close to its real square root leaves $M-VV^T$ strictly diagonally dominant with positive diagonal. Write the residual as the sum of off-diagonal edge forms $|m_{ij}|(e_i+\operatorname{sgn}(m_{ij})e_j)(e_i+\operatorname{sgn}(m_{ij})e_j)^T$ and nonnegative diagonal forms. Nonnegative dyadic coefficients are sums of four dyadic squares by clearing an even power of two and applying Lagrange's four-square theorem. Hence $M$ is a finite dyadic Gram sum, and evaluation on $(1,\sqrt2)^T$ gives the assertion. Approximation is used only to leave a strictly positive exact dyadic residual.
+\end{proof}
+\begin{lemma}[Exact positive rounding]\label{lem:round}
+Let $D$ be a finite matrix over $\RF$ and $b$ a compatible vector. Suppose $Dr=b$ has an $\RF$ solution and strictly positive real solutions under each embedding separately. Then it has an $\RF$ solution whose coordinates are all totally positive.
+\end{lemma}
+\begin{proof}
+An $F$-basis of the homogeneous kernel, cleared of denominators, lies over $\RF$ and spans the real kernel at each embedding (rank is preserved by extension). Starting from an integral solution, approximate the two desired homogeneous corrections independently by coefficients in diagonally dense $\RF$. The corrections preserve the equation exactly and strict positivity persists.
+\end{proof}
+\begin{proposition}[Finite catalogue]
+For normalized ring states of any rank, fix finitely many product directions $(A_j,B_j)$ satisfying the branch equations up to scalar, including zero. $\R$-scalar multiples of these directions realize deterministic ring SEP if and only if some subset has an $\RF$ solution to $\sum_j r_j M_j=I\otimes I$, $M_j=A_j^*A_j\otimes B_j^*B_j$, and strictly positive real solutions to the same equation at both embeddings.
+\end{proposition}
+\begin{proof}
+Necessity groups multiples and drops zero coefficients; the remaining sums of norms are totally positive. Sufficiency follows from Lemmas~\ref{lem:round}--\ref{lem:squares}: split each coefficient into squares, and absorb each square factor into one Kraus matrix. All branch equations remain true. Hermitian coordinates here and below are real diagonal and real/imaginary off-diagonal coordinates over $\RF$.
+\end{proof}
+
+\section{One-way conversion and finite residue decision}
+\begin{theorem}[Strict one-way criterion]\label{thm:oneway}
+Assume full-rank $X,Y$ and strict majorization at both embeddings. For $U\in U_d(\R)$ let $c_U$ generate the nonzero principal ideal
+\[
+ \{c\in\R:cY\bar U X^{-1}\in M_d(\R)\},
+ \qquad M_U=c_U\bar c_U\,U^TG_Y\bar U.
+\]
+Exact deterministic one-way Clifford--$T$ LOCC with Alice measuring and Bob correcting from $X$ to $Y$ exists if and only if $G_X$ belongs to the $\RF$-module generated by the $M_U$. This membership is decidable by a finite residue computation.
+\end{theorem}
+\begin{proof}
+Alice may compose her no-feedback operations into a single refined instrument. Bob's deterministic local correction for any full-rank nonzero conditional state must be a unitary channel: the refined Kraus matrices are proportional to one invertible matrix by the pure output equations, and completeness makes it proportional to unitary. Its normalized Choi projector is over $\R$ (divide by $d$, a dyadic unit); the preceding rank-one projector observation provides a representative unitary over $\R$, since $\sqrt d\in\R$. Lemma~\ref{lem:isometry} and exact synthesis justify the operations of this form. Thus the successful Alice directions are precisely scalar multiples of $c_UY\bar U X^{-1}$. Congruence of completeness by $X$ gives
+\[
+ \sum_j r_j M_{U_j}=G_X.
+\]
+Necessity is immediate; positive $\RF$ coefficients suffice by Lemmas~\ref{lem:squares} and \ref{lem:isometry}. A generator change multiplies the effect by a norm unit.
+
+At either embedding, strict majorization places $G_X$ in the interior relative to the trace-one affine hyperplane of the convex hull of the ordinary unitary orbit of $G_Y$. Indeed the proper Ky Fan inequalities are strict and continuous. Ring unitary projective images are dense at each embedding by Clifford--$T$ universality \cite{boykin,giles}; the other embedding sends Hadamard to its negative and the phase gate to an odd power generating the same projective group. A finite family of ring orbit matrices encloses a neighborhood of $G_X$: choose surrounding points in the orbit hull, express each by a finite convex combination, then approximate the orbit vertices. Take the union of such families for both embeddings and add the finitely many module witnesses. At either embedding give every vertex a small strictly positive mass, with total mass less than one. Subtract these weighted trace-one vertices from $G_X$ and divide by the remaining mass; this normalized trace-one residual remains in the original surrounding hull. Dividing these positive masses by the positive embedded $c_U\bar c_U$ gives strictly positive solutions to the exact completeness equation. Lemma~\ref{lem:round} completes sufficiency.
+
+For effectiveness, $\Herm_d(\R)$ is free of rank $d^2$ over $\RF$. Enumerate words in the finite two-level Hadamard, swaps and one-level phase row generators, which generate all ring unitaries by exact column reduction \cite{giles}. The nonscalar orbit spans the full Hermitian space, so this enumeration eventually finds $d^2$ independent $M_U$. Their determinant $\delta\ne0$ gives $\delta\Herm_d(\R)$ in the module by adjugate; choose an odd nonzero rational integer $m$ in $(\delta)\subseteq\RF$ via the field norm and dyadic clearing. Choose an odd integer $D>0$ clearing entries of $X^{-1}$. The defining scalar ideal contains $(D)$ and depends only on $U\bmod D\R$, by writing its condition as $cY\bar U(DX^{-1})\in DM_d(\R)$. Enumerate the finite residue image of the unitary group modulo $Dm$ by closure under the finite generators, retaining an exact lift of each residue. Two unitaries sharing a residue have the same scalar ideal and, using the same generator, effects congruent modulo $m\Herm_d(\R)$. The lifts and initial independent effects therefore generate the entire module. Smith normal form over the principal ring $\RF$ decides membership. This algorithm terminates, without a practical size or complexity guarantee.
+\end{proof}
+For one-way conversion allowing either orientation, apply Theorem~\ref{thm:oneway} to both $(X,Y)$ and $(X^T,Y^T)$ and accept if either succeeds.
+
+\section{Unrestricted LOCC with unimodular source}
+\begin{theorem}[Ideal characterization]\label{thm:unimod}
+Let $X$ be normalized and $X^{-1}\in M_d(\R)$, let $Y$ be normalized of any rank, and assume strict majorization in both embeddings. Deterministic finite exact Clifford--$T$ LOCC exists if and only if
+\[
+ J(G_X)\subseteq J(G_Y).
+\]
+Whenever conversion exists, a one-way protocol suffices.
+\end{theorem}
+\begin{proof}
+For full-rank targets, necessity follows from Theorem~\ref{thm:content} for all SEP. If $Y$ is singular, $J(G_Y)=\R$ since scalar reduction to $I/d$ at any odd prime would imply invertibility, and necessity is automatic.
+
+For sufficiency, the construction in Theorem~\ref{thm:oneway} works without any target full-rank assumption when $X^{-1}$ is integral: every $Y\bar U X^{-1}$ is a ring matrix and no division by $Y$ occurs in the sufficiency proof. It remains to describe the orbit module of $G_Y$. The Hermitian Pauli strings $P\in\{I,\sigma_x,\sigma_y,\sigma_z\}^{\otimes n}$ form an orthogonal $\RF$-basis, because $d$ is a unit, and
+\[
+ G_Y=I/d+\frac1d\sum_{P\ne I} h_P P,\qquad h_P=\tr(PG_Y)\in\RF.
+\]
+Let $J_0$ be the ideal of $\RF$ generated by these coefficients. Pauli expansion and trace show $J(G_Y)=J_0\R$ and $J(G_Y)\cap\RF=J_0$. Uniform Pauli conjugation twirl gives $I/d$ in the orbit module (all coefficients dyadic). Signed Pauli character twirl isolates $h_PP/d$ by binary-character orthogonality. Clifford conjugation is transitive up to sign on nonidentity Pauli strings, using local axis changes, controlled-NOT and swaps. The module therefore contains $\RF I/d\oplus J_0\Herm_{d,0}(\R)$, where subscript zero denotes traceless. Conversely every unitary ring conjugation preserves the entry ideal of its centered part; its centered Pauli coefficients lie in $J_0$ by contraction. Hence this is exactly the orbit module. The assumed ideal inclusion and trace one put $G_X$ in it. Strict-interior positivity and exact positive rounding from the preceding construction now realize the protocol.
+\end{proof}
+This is a criterion for unrestricted LOCC on the stated source class, not an assumption that every unrestricted protocol is one-way. It is decidable by the centered entry ideals alone, without unitary word enumeration. The example $X_7,Y_7$ makes the extra arithmetic condition nonvacuous. The converse argument also shows that, on this class and in this interior, SEP cannot enlarge the conversion order.
+\section{Complete strict-interior qubit classification}
+The dimension-two case admits a stronger result: the source need not be unimodular. Write $(z)$ for the principal ideal generated by $z$.
+
+\begin{theorem}[Two-ideal qubit classification]\label{thm:qubit}
+Let $d=2$, let $X,Y$ be normalized full-rank ring coefficient matrices, and assume strict majorization at both embeddings. Then the following are equivalent:
+\begin{enumerate}
+\item deterministic finite exact one-way Clifford--$T$ LOCC with Alice measuring and Bob correcting;
+\item deterministic finite exact unrestricted Clifford--$T$ LOCC;
+\item deterministic finite ring SEP;
+\item both ideal inclusions
+\[
+ (\det Y)\subseteq(\det X),
+ \qquad J(G_X)\subseteq J(G_Y).
+\]
+\end{enumerate}
+In particular, all three conversion models coincide in this interior and are decidable by two ideal computations. The determinant condition is exactly localized coefficient Smith divisibility, since the coefficient entries of every normalized state generate the unit ideal.
+\end{theorem}
+\begin{proof}
+The implications (1)$\Rightarrow$(2)$\Rightarrow$(3) follow by inclusion of protocol classes. Suppose SEP is possible. For each odd prime $\mathfrak q$ of $\RF$, some probability $p_j=c_j\bar c_j$ is a unit at $\mathfrak q$, since they sum to one. Both $c_j$ and $\bar c_j$ are integral, so $c_j$ is a unit at every prime over $\mathfrak q$. Determinants of its branch equation show $v_P(\det X)\le v_P(\det Y)$ for every such prime $P$. The centered Gram inclusion follows from Theorem~\ref{thm:content}. This proves necessity of the two ideal conditions.
+
+For sufficiency we verify the one-way module criterion locally. Let $\mathcal N$ be the $\RF$-module spanned by the $M_U$ of Theorem~\ref{thm:oneway}. This is finitely generated, and by elementary divisors of the quotient of a finite free module over the principal ring $\RF$, membership is equivalent to membership in $\mathcal N\otimes_{\RF} O$ at every odd completion $O$. Each completed module is closed. We first establish the approximation needed to produce local orbit elements of this module.
+
+Consider the special unitary $F$-group $\mathrm{SU}_2$ of the identity Hermitian form for $K/F$. It is a connected simply connected absolutely almost simple form of $\mathrm{SL}_2$. Let $S$ consist of both real places and the unique dyadic place. The group is compact at both real places, but noncompact at the dyadic place: indeed the ring special unitary $HTHT^{-1}$, where $H$ is the Hadamard and $T=\operatorname{diag}(1,\omega)$, has determinant one and trace $1+\sqrt2/2$, which is not an algebraic integer (its field norm is $1/2$). Its order is infinite because a finite-order matrix has algebraic-integer trace. If the dyadic group were compact, all powers of this matrix would be bounded at the dyadic place and at both archimedean embeddings, and integral at the other places. A fixed power of two would clear all their denominators, and the lattice of integers of $K$ in its archimedean embeddings has only finitely many bounded points, a contradiction. The classical Kneser--Platonov strong approximation theorem \cite{platonov,rapinchuk} therefore implies that $\mathrm{SU}_2(\R)$ is dense in each odd-local integral special unitary group: specify an arbitrarily small open neighborhood at the chosen odd place, and integral matrix conditions at all other places outside $S$.
+
+Fix an odd $\mathfrak q$ of $\RF$, with completion integers $O$ and the integral quadratic algebra $E=O[i]$ (unramified quadratic field integers or the split product $O\times O$ with factors exchanged by conjugation). For any local special unitary $U$ such that $Y\bar U X^{-1}$ is integral in $E$, its bare orbit matrix $U^TG_Y\bar U$ belongs to the completed module. In fact global ring special unitaries approximate $U$ while preserving the local integrality condition, which is open. Their scalar clearing ideals have local generators that are units at all primes above $\mathfrak q$, so $p_U$ is an $O$-unit. Divide the global module generators by these local units and take the limit in the closed module. This does not claim that any such global scalar clearing ideal is a unit globally.
+
+If $\det X$ is an $E$-unit, every global unitary is locally admissible. The Pauli calculation in Theorem~\ref{thm:unimod} proves that the completed module contains $G_X$ by the centered Gram inclusion. It remains to consider $\det X$ not a unit in $E$ (including the split case in which just one component is a nonunit). Determinant divisibility makes $\det Y$ nonunit as well. Thus both Gram determinants are in the maximal ideal of $O$. Each trace-one Gram has characteristic polynomial reducing to $t(t-1)$, so the two roots lift by Hensel to $\lambda_1\equiv1$, $\lambda_2\equiv0$ in $O$. Its integral self-adjoint spectral idempotents are
+\[
+ P_1=(G-\lambda_2 I)/(\lambda_1-\lambda_2),\qquad P_2=I-P_1.
+\]
+Their rank-one summands are free over $E$ (componentwise at split places), and pair orthogonally with unit restricted Gram forms: choose generators giving an integral basis; its diagonal Gram determinant is a unit, hence both diagonal norms are units. The norm $E^\times\to O^\times$ is onto, immediately for the split product, and for the unramified field by the finite-field norm followed by Hensel square root of the residual principal unit. Normalize a first eigenvector $v$ to unit norm. The complementary column $(-\bar v_2,\bar v_1)^T$ is its unit orthogonal complement and the resulting frame has determinant one. This gives a local special unitary $V$ diagonalizing the Gram.
+
+The columns of $XV_X$ are orthogonal and the first has unit norm-square. Normalize this first column by a unit norm factor, and choose the same type of special-unitary orthogonal complement. The second column is a scalar multiple of that complement. Thus there are local special unitary frames giving
+\[
+ X=L_X\operatorname{diag}(a,b)V_X^*,\qquad
+ Y=L_Y\operatorname{diag}(A,B)V_Y^*,
+\]
+where $a,A$ are $E$-units and $a\bar a=\lambda_{1X}$, $b\bar b=\lambda_{2X}$, with analogous identities for $Y$. The determinant condition gives $b\mid B$ componentwise. Let $t=b\bar b=\lambda_{2X}\ne0$ in the maximal ideal of $O$; then $\lambda_{2Y}=B\bar B$ is divisible by $t$.
+
+For a local special unitary $Q$ set $\bar U=V_Y QV_X^*$. Then
+\begin{align*}
+ Y\bar U X^{-1}&=L_Y\operatorname{diag}(A,B)Q\operatorname{diag}(a,b)^{-1}L_X^*,\\
+ U^TG_Y\bar U&=V_XQ^*D_YQV_X^*,\qquad
+ D_Y=\operatorname{diag}(\lambda_{1Y},\lambda_{2Y}).
+\end{align*}
+For $Q=I$ the first expression is integral. Choose $w\in O$, $w^2=1-t$ by Hensel, and
+\[
+ Q_\pm=\begin{pmatrix}w&\pm b\\\mp\bar b&w\end{pmatrix}.
+\]
+Both are special unitary and locally admissible, because their upper-right entries are divisible by $b$, $a$ is a unit, and $b\mid B$. In the module conjugated by $V_X^*$, the three bare orbit matrices $D_Y,Q_+^*D_YQ_+,Q_-^*D_YQ_-$ are therefore present. Their half-sum difference is
+\[
+ \tfrac12(Q_+^*D_YQ_++Q_-^*D_YQ_-)-D_Y
+ =(\lambda_{1Y}-\lambda_{2Y})t\operatorname{diag}(-1,1).
+\]
+Since the eigenvalue difference is a unit, the conjugated module contains $t\operatorname{diag}(-1,1)$. And
+\[
+ D_X-D_Y=(\lambda_{2X}-\lambda_{2Y})\operatorname{diag}(-1,1)
+\]
+is a multiple of this matrix. Consequently $G_X$ belongs to the completed module. This also covers split places: $b\mid B$ is componentwise, $t$ is still in the maximal ideal, and the two orthogonal summands are paired by the involution.
+
+We have proved the completed module membership at all odd places, so global membership follows. Theorem~\ref{thm:oneway} gives a finite exact one-way protocol using strict positivity at both embeddings. This closes the cycle of implications.
+\end{proof}
+
+The classification is not inferred from complex one-way normal form. Its arithmetic step is the exact three-rotation local construction enabled by the simple residue eigenvalues in dimension two. Higher dimensions can have larger degenerate local blocks; the same reduction is not asserted there.
+
+\section{Strict separable conversion}
+\begin{theorem}[Full cone interior and exact SEP]\label{thm:sep}
+Let $X,Y$ be full-rank and strictly majorized at both embeddings. Let $\mathcal M$ be the $\RF$-module generated by all actual integral successful product effects $A^*A\otimes B^*B$, including zero-output directions. Deterministic exact ring SEP exists if and only if $I\otimes I\in\mathcal M$.
+\end{theorem}
+\begin{proof}
+Necessity is completeness. To prove sufficiency, first work over one complex embedding. For $B\in GL_d(\mathbb C)$ define $A(B)=YB^{-T}X^{-1}$ and $M(B)=A(B)^*A(B)\otimes B^*B$. If $B=U$ is unitary, $M(U)=C_U\otimes I$ with
+\[
+ C_U=X^{-*}U^T G_Y\bar U X^{-1}.
+\]
+By strict unitary-orbit majorization and invertible congruence, $I$ belongs to the relative interior of the convex hull of $C_U$ in the affine hyperplane $\tr(XX^*C)=1$. It therefore belongs to the full interior of the cone generated by $C_U$, and these matrices span all Hermitian matrices.
+
+We claim $I\otimes I$ is in the full-dimensional interior of the cone generated by $M(B)$. It belongs to that cone by the unitary case. Otherwise some nonzero Hermitian $H$ satisfies $\tr(HM(B))\ge0$ for all $B$ and $\tr H=0$, by finite-dimensional supporting separation (a convex set and its closure have the same interior). The linear functional $C\mapsto\tr(H(C\otimes I))$ is nonnegative on the cone of $C_U$ and vanishes at its interior point $I$; hence it is zero identically. For any Hermitian $L$, vary $B(t)=U(I+tL)$ for small real $t$ of both signs. The nonnegative differentiable function $\tr(HM(B(t)))$ is zero at $t=0$, so its derivative there vanishes. The derivative of the first tensor factor contributes zero by the preceding functional identity, leaving $2\tr(H(C_U\otimes L))=0$. Real tensor products of the $C_U$ span with arbitrary Hermitian $L$ the entire Hermitian space of size $d^2$. Thus $H=0$, a contradiction.
+
+Choose a finite catalogue of complex directions whose cone already contains a neighborhood of $I\otimes I$ (represent finitely many surrounding points by finite conic combinations). This interior persists under small perturbations of those directions, by strict separation or compactness of unit normals. Approximate the invertible $B$ by matrices over $K$; $A(B)$ varies continuously and still satisfies the exact target equation. Clear denominators into $\R$ separately for both factors, preserving cones by positive scaling. Repeat at the other embedding and take the union of the resulting finite catalogue. Each embedded cone contains a neighborhood of the identity. No approximation is made to the desired target equation.
+
+If module membership holds, append its finitely many integral directions. At either embedding give every catalogue member a sufficiently small strictly positive coefficient; the residual remains in the original cone. This yields strictly positive real coefficients for the common enlarged catalogue. The module witnesses provide an integral solution. Lemmas~\ref{lem:round} and \ref{lem:squares} produce exact complete ring SEP, as required.
+\end{proof}
+The full-dimensional cone statement is important here: a merely relative interior in the slice of effects $C\otimes I$ would not justify arbitrary product-effect module witnesses.
+
+\begin{theorem}[Effective strict-interior SEP decision]\label{thm:decision}
+Under the hypotheses of Theorem~\ref{thm:sep}, deterministic ring SEP is decidable by a finite procedure using rational $p$-adic field decision.
+\end{theorem}
+\begin{proof}
+Put $N=d^4$, the $\RF$-rank of the Hermitian product-effect coordinates. Enumerate pairs $A,B$ over $\R$ and test collinearity of $AXB^T$ with $Y$ by exact arithmetic. The full cone result, including approximation by ring matrices, guarantees that eventually $N$ independent successful effect columns are found. Their determinant $\delta\ne0$ gives $\delta\RF^N\subseteq\mathcal M$. If $\delta$ is a unit we are done. Otherwise factor its ideal into finitely many odd prime powers $\mathfrak q^m$ in $\RF$; CRT reduces membership to the finite local residue module at each such power.
+
+Let $F_{\mathfrak q}$ be the completion with integers $O_{\mathfrak q}$, and $L=F_{\mathfrak q}[i]$, meaning the quadratic algebra $F_{\mathfrak q}[t]/(t^2+1)$ (field or split product). Consider local integral $A,B$ in $O_{\mathfrak q}[i]$, satisfying $AXB^T=cY$, with either $c$ invertible in $L$ or $c=0$. In the zero case at split places require the same ranks of $A$ in both factors and likewise of $B$. Every global direction meets these conditions. We show that the module generated by the local residues is exactly the global image modulo $\mathfrak q^m$.
+
+If $c$ is invertible, $B$ is invertible and $A=cYB^{-T}X^{-1}$. Approximate $c,B$ simultaneously by global elements over $K$, which is dense in $L$ coefficientwise. Inversion is continuous near invertible matrices. Reconstructed $A,B$ are locally integral and approximate the chosen solution to arbitrary precision while satisfying the exact branch equation.
+
+If $c=0$, write $C=AX$, $D=B^T$. Then $CD=0$. In each field factor choose an adapted invertible $T$ whose first $s=\operatorname{rank}D$ columns span $\operatorname{im}D$, next $d-r-s$ columns complete to $\ker C$ for $r=\operatorname{rank}C$, last $r$ complete the basis. Thus $D=TD'$ with only first $s$ rows potentially nonzero, $C=C'T^{-1}$ with only last $r$ columns potentially nonzero. The aligned ranks ensure the identical zero patterns at split factors. Approximate $T,C',D'$ simultaneously by global matrices preserving those patterns. Reconstructed $CD=0$ identically, and $A=CX^{-1}$, $B=D^T$ approximate the local integral pair. This treatment does not assume the zero-product locus lies in the closure of invertible-success branches.
+
+In either case, clear the global denominators of both matrices using elements of $\RF$ that are units at $\mathfrak q$: their coefficient denominator ideals are coprime to $\mathfrak q$ by local integrality. The resulting integral product effect matches the chosen local residue up to an invertible scalar in $O_{\mathfrak q}/\mathfrak q^m$. Hence the generated residue modules coincide.
+
+Now enumerate all residue vectors in $(O_{\mathfrak q}/\mathfrak q^m)^N$. Attainability in the local model above is a first-order valued-field sentence: express each entry in the basis $(1,i)$, impose integrality, branch equations, invertibility or zero scalar and, in the split zero case, the two matching ranks by minors. Prescribe the residue by congruences. This finite polynomial question is decidable by the classical decision theorem for $\mathbb Q_p$ \cite{axkochen,macintyre}. More explicitly, the odd rational prime $p$ below $\mathfrak q$ is unramified in $F$, so $\mathfrak q^mO_{\mathfrak q}=p^mO_{\mathfrak q}$. If $2$ is a square modulo $p$, the chosen $\sqrt2$ in $\mathbb Q_p$ is specified by its Hensel residue and quadratic equation; otherwise represent the unramified quadratic field by pairs over $\mathbb Q_p$ using $t^2=2$, with integral coordinate pairs. Represent $L$ similarly using $i^2=-1$. At split places its two evaluation roots $\pm i$ express the rank tests. For odd $p$, $x\in\mathbb Z_p$ is equivalent to $1+px^2$ being a square: Hensel proves one direction and negative odd valuation excludes the other. Thus the local questions reduce to finite first-order formulas over the rational $p$-adic field. The finite residue vectors accepted by these tests generate a finite module; enumerate it or use finite-ring linear algebra to test the required identity residue. Repeat at the finitely many primes and apply CRT and Theorem~\ref{thm:sep}.
+\end{proof}
+This is a terminating theoretical algorithm, not an implemented efficient local solver. An affirmative answer can also be turned into a finite witness by exhaustive enumeration of complete instruments. It does not decide unrestricted finite two-way LOCC.
+
+\section{Boundary obstructions and equal determinant}
+The preceding strict hypotheses are deliberate. In the ordinary complex SEP theory, equal entanglement spectra force proportional-unitary successful branches \cite{gheorghiu}. The following arithmetic consequence can be obtained directly from determinant AM--GM.
+
+\begin{proposition}[Equal-determinant similarity]
+For normalized full-rank $X,Y$ with $|\det X|=|\det Y|$, deterministic ring SEP implies that both pairs of reduced Grams are integrally similar at every odd prime.
+\end{proposition}
+\begin{proof}
+For each branch, determinants and AM--GM imply
+$\tr(A_j^*A_j)\tr(B_j^*B_j)\ge d^2p_j$.
+Completeness traces sum to $d^2$ and $\sum_jp_j=1$, so equality holds for every branch. A zero branch is a zero product effect; otherwise $A_j^*A_j=a_jI$, $B_j^*B_j=b_jI$, $p_j=a_jb_j$ with totally positive $a_j,b_j\in\RF$. For any odd prime $P$, at least one $p_j$ is a local unit, since their sum is one. Its two factors are units and $A_j^{-1}=a_j^{-1}A_j^*$ is locally integral. The exact branch identity yields $YY^*=A_jXX^*A_j^{-1}$. Transposing gives the other side.
+\end{proof}
+For example take
+\[
+ X_0=\tfrac14\begin{pmatrix}-3-2i&-1\\i&1\end{pmatrix},
+ \quad Y_0=\tfrac14\begin{pmatrix}2+i&-3-i\\-1&0\end{pmatrix}.
+\]
+They have equal norm, equal determinant $(-3-i)/16$, identical odd Smith data and identical Schmidt spectra. Modulo $3$ the reduced Gram $X_0X_0^*$ is scalar, $Y_0Y_0^*$ nonscalar. Integral similarity fails.
+
+The equal-spectrum obstruction also survives full-rank exact-return pure catalysts in the following arithmetic class. Let $E$ be a CM number field containing $K$, allow matrix entries in $\mathcal O_E[1/2]$, and let the catalyst have a full-rank coefficient matrix over $E$ with normalized projector integral away from $2$. Its normalized reduced Gram $H$ is integral at any prime over $3$ and has trace one. The same determinant argument applied to the composite states requires integral similarity after tensoring each reduced Gram with $H$. Over the algebraic closure of the residue field, the two reduced Grams above are a common nonzero scalar times $I_2$ and a single nontrivial Jordan block $J_2(1)$. For a nonzero eigenvalue $\mu$ of $H$, with Jordan block of size $k$, the latter tensor block after scaling and subtracting identity has the form
+\[
+ \begin{pmatrix}N&I\\0&N\end{pmatrix},\qquad
+ N=J_k(0).
+\]
+Indeed the initial off-diagonal $I+N$ is invertible and commutes with $N$, so a block-diagonal conjugation gives this form. Its $\ell$th power has diagonal $N^\ell$ and off-diagonal $\ell N^{\ell-1}$. In characteristic three its Jordan blocks have sizes $k+1,k-1$ if $3\nmid k$ (omit size zero), and $k,k$ if $3\mid k$: this follows from the nilpotency index and the kernel dimension (two for $k\ge2$, one for $k=1$). Zero-eigenvalue blocks retain doubled ranks of all powers because $J_2(1)$ is invertible. Thus the sum of squared Jordan lengths on nonzero eigenvalues increases by two for every block with $3\nmid k$. At least one exists, since the residue trace is $1$. Similarity is impossible. We make no catalyst claim for rank-deficient or nonintegral normalized projectors, nor for the strict unequal-determinant examples.
+
+More generally, in the equal-determinant case deterministic ring SEP holds exactly when the ideal of $\RF$ generated by probabilities of all integral similitude branches is the unit ideal. Necessity was just shown. For sufficiency choose finitely many probabilities generating one and a B\'ezout solution. The probability hyperplane has a positive solution at both embeddings; Lemma~\ref{lem:round} and the sum-of-squares lemma then scale and split the branches to yield completeness. This is an ideal criterion, not an asserted effective enumeration of all similitude branches.
+
+The equal-spectrum example can be embedded into an unequal-entropy active majorization facet for LOCC. Put $\alpha=(2+\sqrt2)/4-i/2$, $\beta=-i(2-\sqrt2)/4$. They obey $|\alpha|^2+|\beta|^2=1$. Define
+\[
+ X_4=\operatorname{diag}(\alpha X_0,\beta I_2/\sqrt2),
+ \qquad
+ Y_4=\operatorname{diag}(\alpha Y_0,\beta X_0).
+\]
+Majorization holds at both embeddings by direct sum of the equal-spectrum block with the Bell-to-$X_0$ conversion; odd local Smith divisibility follows blockwise and hence after sorting. Physical entropy strictly decreases in the low block. The physical $|\beta|^2=(3-2\sqrt2)/8<1/32$, while every high-block eigenvalue exceeds $(31/32)(5/128)>1/32$; the endpoint top-two Ky Fan sums are equal. In any finite deterministic LOCC tree the mean top-two Ky Fan sum cannot decrease at a node, by convexity applied on the nonoperating party. Endpoint equality forces equality at every positive-probability node. A maximizing rank-two projector on the nonoperating side at a parent must then maximize each child remote reduced density. Full Schmidt rank on its four-dimensional logical support persists at every successful prefix, so the coefficient matrix maps the selected remote subspace (with the fixed transpose convention) to an equally dimensional paired Schmidt subspace on the operating side, including ties. Thus the selected rank-two component propagates through the same local Kraus maps, because the remote projector commutes with the operating map. At each leaf the top block is uniquely the high block of $Y_4$. Running these same complete instruments on the normalized initial high block, extracting the final high block in fixed coordinates, would give a deterministic exact $X_0\to Y_0$ ring LOCC protocol, impossible. This argument deliberately concerns the LOCC tree, not arbitrary SEP.
+
+\section{Decision at every two-qubit endpoint}
+We complete the two decision problems for all normalized two-qubit pairs, without the strictness hypothesis: arbitrary ring SEP and fixed-direction one-way LOCC. These are different problems on the equal-spectrum boundary.
+
+\subsection{Singular targets and rejection of majorization failure}
+A normalized rank-one coefficient matrix $Y$ has an integral reduced rank-one projector $YY^*$. As in Section~2, choose its normalized integral range vector $v$, and put $w^T=v^*Y$. Then $Y=vw^T$, with $v,w$ normalized ring vectors. Discard the inputs and prepare them locally by the exact synthesis theorem. This realizes deterministic conversion from any source, with no feedback. A rank-one source cannot reach a rank-two target even by SEP, because no successful product branch can increase the matrix rank.
+
+For full-rank $X,Y$ of dimension two, determinant AM--GM applied to any complete SEP instrument at either embedding gives
+\[
+ 4=\sum_j \tr(A_j^*A_j)\tr(B_j^*B_j)
+ \ \ge\ 4\frac{|\det Y|}{|\det X|}\sum_j p_j
+ =4\frac{|\det Y|}{|\det X|}.
+\]
+This rejects failure of the sole proper two-dimensional Nielsen inequality at either embedding. If both inequalities hold and neither is equal, Theorem~\ref{thm:qubit} applies. If one is equal, then $\det G_X=\det G_Y$ in $F$ (an embedding is injective), so both are equal. The remaining case is equal Schmidt spectra.
+
+\subsection{Rational similitudes and equal-spectrum SEP}
+If both reduced Grams are scalar, they equal $I/2$, and $YX^{-1}$ is a ring unitary, since $X^{-1}=2X^*$. Otherwise write
+\[
+ H_X=G_X-I/2,\qquad H_Y=G_Y-I/2,\qquad
+ H_X^2=H_Y^2=\Delta I,
+\]
+by Cayley--Hamilton, with $\Delta\in F$ totally positive. There always exists an invertible rational similitude intertwiner $W_0\in M_2(K)$ with
+\[
+ H_YW_0=W_0H_X,\qquad W_0^*W_0=b_0 I,
+\]
+where $b_0$ is totally positive. If $H_X+H_Y\ne0$, choose that sum: it is traceless Hermitian and intertwines by equality of squares. If $H_Y=-H_X$, choose a nonzero traceless Hermitian $W_0$ over $K$ trace-orthogonal to $H_X$; the space has dimension three over $F$, and the polarized trace-zero Cayley--Hamilton identity $ST+TS=\tr(ST)I$ gives the intertwining. In each case its square is a positive scalar at each embedding (nonzero Hermitian traceless matrices in dimension two).
+
+For any similitude intertwiner $W$ with norm scalar $b$, set
+\[
+ B=\bar W,\qquad A=YWX^{-1}.
+\]
+Then $A^*A=B^*B=bI$ and $AXB^T=bY$. Clearing denominators by nonzero $\RF$ scalars gives at least one actual integral similitude branch of nonzero probability $p_0$. This construction avoids a choice of algebraic eigenvectors.
+
+\begin{theorem}[Equal-spectrum qubit SEP decision]\label{thm:equalsep}
+Deterministic complete finite ring SEP between normalized full-rank two-qubit states with equal Schmidt spectra is decidable. Specifically, when the spectra are nonuniform, at each of the finitely many odd prime ideals $\mathfrak q$ dividing a known similitude probability $p_0$, let $O$ be the completion integers and $E=O[i]$. The following local question must have an affirmative answer:
+\[
+ \begin{gathered}
+ W\in M_2(E),\quad W^*W=bI\quad (b\in O^\times),\quad
+ H_YW=WH_X,\qquad YWX^{-1}\in M_2(E).
+ \end{gathered}
+\]
+These conditions are also sufficient. Consequently all normalized two-qubit SEP conversions are decidable.
+\end{theorem}
+\begin{proof}
+The probability ideal criterion of Section~9 reduces the question to existence of ring similitude branches with locally unit probability at these finitely many primes. Necessity of the displayed local equations follows from such a branch $A_0XB_0^T=cY$: let $W=\bar B_0$ and $B_0^*B_0=b I$. Since $p=c\bar c$ and the two similitude factors have product $p$, all of $c,b$ are local units; $A_0=(c/b)YWX^{-1}$, and $A_0^*A_0$ scalar gives $W^*G_YW=bG_X$, i.e. the intertwining.
+
+For sufficiency we approximate any local solution by rational similitude intertwiners preserving the exact equation. Let $L$ denote the fraction-field algebra of $E$, a field or a split product. Write $W=W_0Z$. The nonscalar $H_X$ has minimal polynomial of degree two, so its centralizer over $L$ is spanned by $I,H_X$, componentwise in the split case. Thus $Z=xI+yH_X$ and the condition $Z^*Z$ scalar is
+\[
+ \bar x y+\bar y x=0
+\]
+by multiplication and $H_X^2=\Delta I$. As $Z$ is invertible, in the split case $x$ cannot vanish in just one factor: the scalar relation forces the same component of $y$ zero, giving a zero component of $Z$. Thus $x$ is invertible or zero. If zero, $y$ is invertible, and replacing $x$ by $i\epsilon y$ for nonzero $\epsilon$ in the local fixed field tending to zero preserves the scalar relation and approximates the original pair. We may therefore work in the chart $y=itx$ with $t$ in the local fixed field. Approximate $x,t$ by elements $x'\in K$, $t'\in F$, and form $Z'=x'(I+it'H_X)$. This has scalar nonzero norm, because $1+\Delta(t')^2$ is positive at both real embeddings. The resulting $W'=W_0Z'$ is an exact rational similitude intertwiner. Sufficient local accuracy preserves both integral matrices and the unit norm scalar, all open conditions. Construct $A'=YW'X^{-1}$, $B'=\bar W'$ and clear denominators into $\R$ by multipliers in $\RF$ that are units at $\mathfrak q$, possible by local integrality. Their exact branch probability remains a unit at $\mathfrak q$. This proves sufficiency by the probability ideal criterion.
+
+The local question is first-order over $\mathbb Q_p$, using precisely the explicit unramified quadratic or split coordinate descriptions in Theorem~\ref{thm:decision}, with the fixed nonzero determinant inverse of $X$ and the norm-unit predicate. The classical local field decision theorem applies. There are only finitely many primes and the known branch already supplies a unit probability at all remaining primes. The uniform case and the strict and singular cases just discussed complete the decision problem.
+\end{proof}
+
+\subsection{Equal-spectrum one-way decision by CM unit equations}
+\begin{theorem}[All qubit one-way conversion is decidable]\label{thm:equaloneway}
+Deterministic exact finite one-way Clifford--$T$ LOCC, with Alice measuring and Bob correcting, is decidable for any normalized two-qubit pair over $\R$. Either orientation is decidable by testing also the transposed pair.
+\end{theorem}
+\begin{proof}
+Only nonuniform equal spectra with full rank remain. Use $H_X,H_Y,W_0,b_0$ above. Bob's conditional deterministic channel must have a ring unitary representative, and equality of determinants forces Alice's nonzero successful Kraus matrices to be similitudes. Accordingly with $W=\bar U$ for Bob's unitary,
+\[
+ W^*W=I,\quad H_YW=WH_X,\quad W\in M_2(\R).
+\]
+Write $c_W$ for a generator of the scalar clearing ideal $\{c:cYWX^{-1}\in M_2(\R)\}$. Completeness is precisely that the probabilities $c_W\bar c_W$ generate the unit ideal of $\RF$, over these exact unitary intertwiners. Sufficiency is the scalar hyperplane positive rounding and sum-of-squares argument of Section~9, applied to Alice's local Kraus stack, followed by Bob's designated ring unitaries. Necessity groups all actual scalar multiples. It remains to compute a finite generating catalogue of these probability ideals.
+
+Let
+\[
+ C=K[h]/(h^2-\Delta),\qquad C_0=F[h]/(h^2-\Delta).
+\]
+These are quadratic \emph{\'etale} algebras, with $C_0$ totally real and $C=C_0[i]$ a CM field or product of CM fields. Identify $C$ with the centralizer via $\rho(h)=H_X$; conjugation fixes $h$ and corresponds to adjoint there. Every rational unitary intertwiner is uniquely of the form
+\[
+ W=W_0\rho(z),\qquad z\in C^\times,\qquad z\bar z=b_0^{-1}.
+\]
+Write $\mathcal O_C$ for the product of the rings of integers. We may compute an odd nonzero integer $D$ such that if $W$ is an integral ring unitary then $Dz,Dz^{-1}\in\mathcal O_C[1/2]$: the expressions $\rho^{-1}(W_0^{-1}W)$ and $\rho^{-1}(W^{-1}W_0)$ are restrictions of fixed $K$-linear maps (extend from their subspace by a basis). Clearing denominators of their images on the integral basis of matrix coordinates provides $D$, since $W,W^{-1}=W^*$ have ring entries.
+
+Thus $z$ is an $S$-unit, where $S$ includes all primes over $2D$ and, if necessary, the support of $b_0$; its odd valuations belong to the finite intervals $[-v_{\mathfrak l}(D),v_{\mathfrak l}(D)]$, including zero when $\mathfrak l\nmid D$. Enumerate all these bounded odd valuation tuples. Use the classical effective number-field unit and ideal algorithms \cite{cohen,unitnorm} on the field factors to compute the finitely generated $S$-unit groups of $C$ and the corresponding fixed algebra $C_0$. The equations
+\[
+ N_{C/C_0}(z)=b_0^{-1},\qquad v_{\mathfrak l}(z)=n_{\mathfrak l}
+ \quad(\mathfrak l\in S,\ \mathfrak l\nmid2)
+\]
+are linear exponent equations with finite torsion congruences, once the norms of generators are expressed in the target finitely generated group. These expressions can even be obtained by exhaustive exponent enumeration, since the computed generators span. Smith normal form gives an empty solution set or a particular $z_0$ times a finitely generated subgroup $\Gamma$ of norm-one $S$-units with zero odd valuations, so $\Gamma\subseteq\mathcal O_C[1/2]^\times$. This is ordinary finitely generated unit arithmetic, not an appeal to general integer-solvability decision.
+
+For each resulting coset, choose an odd integer $D_0>0$ such that the linear map
+\[
+ L(u)=D_0W_0\rho(z_0u):\mathcal O_C[1/2]\longrightarrow M_2(\R)
+\]
+is integral, by clearing denominators of an integer basis. Choose an odd integer $D_X>0$ clearing $X^{-1}$ over $\R$. The candidate $W=W_0\rho(z_0u)$ is integral exactly when $L(u)\equiv0\pmod{D_0\R}$; and if integral, its residue modulo $D_X\R$ is determined by $u\bmod D_0D_X\mathcal O_C[1/2]$. Indeed the difference $u-u'=D_0D_Xv$ implies $W-W'=D_XL(v)$. That quotient ring is finite. Enumerate the finite image of the subgroup $\Gamma$ generated by its computed generators, keeping an exact lift of each residue (if the modulus is one only the identity lift is needed). Test integrality on each lift. Every accepted lift is an actual exact ring-unitary intertwiner, and no possible integral residue was discarded. Finally the scalar clearing ideal of $c_W$ contains $D_X\R$ and depends only on $W\bmod D_X\R$, by testing $cYW(D_XX^{-1})\in D_XM_2(\R)$. Hence the accepted lifts over all cosets exhaust the possible scalar clearing ideals. Compute their norm-generated ideal in $\RF$ and test whether it is the unit ideal.
+\end{proof}
+The two boundary procedures are finite theoretical algorithms, not cost-efficient implementations. They decide SEP and one-way LOCC respectively. The general finite two-way decision proved below uses a distinct recursion allowing rectangular intermediate states.
+
+\section{Exact rectangular local codes}
+The decision problem for two-way LOCC cannot be reduced to square Kraus matrices at every stage. In this section the input logical dimension is two, but arbitrary finite rectangular codes are permitted. All extra physical dimensions will be realized by clean qubit padding.
+
+\begin{lemma}[Stable integral equivalence of codes]\label{lem:stable-code}
+Let $Q,P$ be full-column-rank rectangular matrices over $\R$, both with $r$ columns. If $Q^*Q=P^*P$ and their integral row modules in $\R^r$ coincide, then after adding zero coordinates to a sufficiently large common power-of-two ambient dimension an exact ring unitary carries $Q$ to $P$.
+\end{lemma}
+\begin{proof}
+Choose an integral row basis $S\in M_r(\R)\cap\mathrm{GL}_r(K)$ of their common free module. Write $Q=Q_0S$, $P=P_0S$. The row modules of $Q_0,P_0$ are $\R^r$, so they have integral left inverses, and their common Gram is $H$. Pad the ambient dimension enough for the constructions below, including at least $2r$ extra coordinates for local dual frames and at least two fixed zero coordinates for a rational complement.
+
+At an odd base prime $\mathfrak q$, write $O$ for the completion integers and $E=O[i]$, with conjugation exchanging factors if split. Find integral dual columns $R_Q$ with $Q_0^*R_Q=I$ by taking the adjoint of a left inverse on the original coordinates and extending by zeros on the padded coordinates. In the extra coordinates choose $r$ disjoint hyperbolic pairs $h_j,k_j$. In each two-coordinate block take $h=(1,t)^T$, $k=(1,-t)^T/2$, where $t\bar t=-1$, possible by unit norm surjectivity as in Section~7. Then $h^*h=k^*k=0$, $h^*k=1$. Write $U_h,U_k$ for their column arrays. Any Hermitian $T$ is the Gram of $U_h+U_kT/2$. With $T=-R_Q^*R_Q$, set $R'_Q=R_Q+U_h+U_kT/2$ (the added columns are supported on the extra coordinates), so that $Q_0^*R'_Q=I$ and $(R'_Q)^*R'_Q=0$. Thus
+\[
+ M_Q=[Q_0,R'_Q],\qquad M_Q^*M_Q=\begin{pmatrix}H&I\\ I&0\end{pmatrix}.
+\]
+The same construction for $P_0$, using dual columns $R_P$ supported on the unpadded coordinates, gives $M_P$ with the identical unimodular Gram. Each embedded module is an orthogonal integral direct summand, with projector $M(M^*M)^{-1}M^*$ integral. Its complement is a unimodular Hermitian lattice of the same rank in the two constructions. Such complements are isometric over $E$: in the unramified field case the nondegenerate residue pairing and polarization give a vector whose norm-square is a unit, so integral Gram--Schmidt and unit norm surjectivity give a unit orthogonal basis. In the split case the form is a perfect pairing between the two free component modules, and a basis with its dual identifies it with the standard form. Thus an integral local unitary $U_{\mathfrak q}$ maps $M_Q$ to $M_P$. Adjust its determinant to one on a unit line of the complementary lattice, leaving the code unchanged.
+
+Over $K$, Hermitian Witt extension \cite{witt} gives a rational unitary $U_0$ carrying $Q_0$ to $P_0$ (their span is nondegenerate). Adjust its determinant to one on a complementary line spanned by any nonzero vector of the rational orthogonal complement: its norm is nonzero by positivity, and scaling that line by the inverse determinant is unitary. No norm-one rational vector is required. The pointwise special-unitary stabilizer of $Q_0$ is the special unitary group of its orthogonal complement: a connected simply connected absolutely almost simple group of complement dimension at least two. The complement contains a standard two-plane by padding, so its dyadic group is noncompact by the $\mathrm{SU}_2$ argument in Section~7. Apply the same strong approximation theorem \cite{platonov,rapinchuk} to this stabilizer, with both real places and the unique dyadic place omitted. For each exceptional odd place choose a sufficiently small neighborhood of $U_0^{-1}U_{\mathfrak q}$ within the stabilizer so $U_0g$ remains integral there. At all other odd places prescribe integral stabilizer matrices; outside finitely many places $U_0$ is already integral. The prescribed compact open factors define an open set in the restricted product. Strong approximation gives a global $g$ satisfying these requirements. Then $U_0g$ is integral everywhere outside two and hence over $\R$, and carries $Q$ to $P$. Lemma~\ref{lem:isometry} gives exact physical implementation.
+\end{proof}
+
+\begin{lemma}[Exact code data and local transitions]\label{lem:transition}
+For a full-rank row lattice $L\subseteq\R^2$ with row basis $S$, define the nonzero ideal
+\[
+ I(L)=\{a\in\RF:aS^{-*}S^{-1}\in M_2(\R)\}.
+\]
+A rectangular integral code $Q$ with row lattice $L$ and $Q^*Q=aI$ exists exactly for totally positive $a\in I(L)$. A finite nonempty list of child data $(L_j,a_j)$ is attainable by an exact local instrument on any parent code of data $(L,a)$ if and only if all child data are admissible and
+\[
+ L_j\subseteq L,\qquad\sum_j L_j=L,\qquad\sum_j a_j=a.
+\tag{\ref{lem:transition}a}
+\]
+\end{lemma}
+\begin{proof}
+Writing $Q=VS$, the row module of $V$ is full and $V^*V=a S^{-*}S^{-1}$. This proves necessity. Conversely let $H=aS^{-*}S^{-1}$ be integral. It is positive definite at both real embeddings. Reserve a tiny dyadic-unit block $dI$ with $H-d^2I$ positive there. Choose small real $\delta>0$ such that further subtracting $\delta I$ remains positive. Approximate the two positive square roots independently by a common ring matrix $M$ using diagonal archimedean density. The exact residual $H-d^2I-M^*M$ has diagonal near $\delta$ and off-diagonal entries near zero in both embeddings. For an off-diagonal entry $x+iy$, choose totally positive $e_x,e_y\in\RF$ strictly dominating, respectively, the absolute values of $x$ and $y$ at each real embedding, and small enough to leave positive diagonal remainder. The real off-diagonal part is obtained from Gram forms $(e_x\pm x)w^*w/2$ on the corresponding row vectors $w=e_i^T\pm e_j^T$, adding $e_x$ to the two diagonals. Similarly use row vectors $w=e_i^T\pm i e_j^T$ for the imaginary part, with corresponding coefficients $(e_y\pm y)/2$. The remaining diagonal coefficients are totally positive. Lemma~\ref{lem:squares} expresses each coefficient as ring squares. The resulting Gram stack with $M$ and the reserved unit block has full row lattice and Gram $H$. Multiplying by $S$ gives the desired $Q$. Basis independence and ideal computability follow from the integral inverse-basis formula (clear denominators).
+
+For a local instrument $Q_j=K_jQ$, omit zero cumulative child maps; each remaining row lattice lies in $L$. Completeness gives $Q=\sum_j K_j^*Q_j$, the row-lattice sum, and the Gram sum. Conversely synthesize the child codes and stack them in outcome blocks of common power-of-two height, padding each with zero rows. Choose a sufficiently large power-of-two ambient dimension $N=2^k$ that is a multiple of this height, with unused outcome blocks zero. The stack agrees with $Q$ in Gram and row lattice. Lemma~\ref{lem:stable-code} maps $Q$ exactly to that stack (enlarge the power-of-two ambient dimension further if necessary, keeping the block height fixed); computational-basis measurement of the block register gives the instrument. Extra zero-probability blocks are omitted.
+\end{proof}
+
+\begin{corollary}[Compression to a fixed square ray]\label{cor:compression}
+An admissible code $(L,a)$ can be deterministically compressed by local operations to the ray of a full-rank rational square similitude $A$ if and only if $L$ is homothetic over $K$ to the row lattice of $A$.
+\end{corollary}
+\begin{proof}
+Necessity follows from the row-module sum for terminal cumulative maps which are scalar multiples of $A$: the scalar fractional ideal is principal. Conversely choose a scalar $c$ so $S=cA\in M_2(\R)\cap\mathrm{GL}_2(K)$ has exactly the integral row module $L$ and $S^*S=sI$. Writing $Q=VS$ gives $V^*V=(a/s)I$, so $a/s$ is integral and totally positive. Express it as a sum of squares containing a tiny dyadic-unit term (subtract its square then use Lemma~\ref{lem:squares}). The stack of these multiples of $S$ has Gram $aI$ and row module $L$. Lemma~\ref{lem:stable-code} and block measurement give a nonzero scalar multiple of $S$ on every nonzero branch, hence its required ray.
+\end{proof}
+
+\paragraph{Why rectangular codes are needed.}
+The exact local instrument with padded outputs
+$Q=\tfrac12[I;I;I]$, $C=\tfrac12 I$ has Gram factors $3/4$ and $1/4$. At a prime above $3$, the first code has full row lattice but nonunit Gram scalar, so cannot factor as a square ring similitude of the same Gram followed by a ring isometry. Subsequent block measurement has conditional probability $1/3$ on that branch, although each cumulative square branch has integral probability $1/4$. Thus conditional odds-place probability valuations can decrease. A stronger example uses
+\[
+ W=\begin{pmatrix}2+i&1+i\\-1+i&2-i\end{pmatrix},\quad Z=\operatorname{diag}(1,-1),\quad
+ Q=\tfrac14[W;WZ].
+\]
+Here $W^*W=7I$, $\det W=7$. At an odd prime over $7$ the row lines of $W,WZ$ modulo the prime are distinct (their first-row determinant is a unit), hence the stack has full local row lattice. Complete $Q$ by the padded $I/(2\sqrt2)$, since its Gram is $I/8$ and that of $Q$ is $7I/8$. Subsequent block measurement on $Q$ has conditional probabilities $1/2$, both units, but both descendant projective row lattices have Smith divisors $(1,7)$ at that prime. So the parent's projective class need not survive any unit-probability branch. Neither example is claimed to separate deterministic conversion orders.
+
+\begin{corollary}[Equal-spectrum one-way conversion]\label{cor:equalonewaylu}
+In dimension two, full-rank equal-spectrum one-way exact ring LOCC conversion is equivalent to exact ring local-unitary equivalence, in either orientation.
+\end{corollary}
+\begin{proof}
+Necessity of determinant ideal inclusion was shown in Theorem~\ref{thm:qubit} (its determinant argument does not require strictness). Equality of determinant norms forces equality of the ideals: at each conjugate pair of primes the sum of valuations is fixed, and inclusion holds componentwise. Suppose $Y'=LX$ with $L$ rational unitary and equal determinant ideals. At each odd completion where $X$ is integrally invertible, $L$ is integral. Else $G_X=G_{Y'}$ has simple residual eigenvalues $1,0$, and the common right local special-unitary frame of Section~7 gives $X=L_X\operatorname{diag}(a,b)V^*$, $Y'=L_Y\operatorname{diag}(A,B)V^*$, where $a,A$ are units and $B/b$ is a unit, componentwise at split places, by equality of determinant ideals. Hence $L=L_Y\operatorname{diag}(A/a,B/b)L_X^*$ is integral at every odd place. In an equal-spectrum one-way protocol choose any successful Bob correction $U$ furnished by Theorem~\ref{thm:equaloneway}; $Y'=Y\bar U$ has common Gram with $X$, so the Alice correction $L$ is a ring unitary as just proved. The converse is immediate. The unit-equations decision remains valid, and the scalar clearing ideal test simplifies to testing determinant-ideal equality and existence of an integral unitary intertwiner. This does not extend the square-prefix model to arbitrary two-way protocols.
+\end{proof}
+
+\section{Complete finite reachability for arbitrary local ancillas}\label{sec:full-locc}
+
+\begin{theorem}[All two-qubit finite exact LOCC is decidable]\label{thm:full-locc}
+For every normalized $X,Y\in M_2(\R)$, existence of a deterministic finite exact Clifford--$T$ LOCC protocol with arbitrary clean local ancillary qubits, refined computational outcomes and discards is decidable. In the nonuniform, full-rank equal-spectrum case, a finite projective lattice-state enumeration and an upward-closed ideal-budget recursion decide reachability. This is a termination theorem, not a practical complexity claim or an equivalence of SEP, one-way and two-way LOCC.
+\end{theorem}
+
+The strict, singular, uniform-spectrum and infeasible cases were decided above. We prove the remaining case using the following steps. Entropy equality along an actual equal-spectrum deterministic LOCC tree implies that every nonzero prefix is scaled isometric on its logical two-dimensional support: the remote marginal is unchanged on average by each local instrument, and strict concavity of entropy forces equality of the conditional normalized remote marginals. Full Schmidt rank then gives this scaled-isometry identity on the support, inductively. Thus prefix data are precisely $(L_A,a;L_B,b)$ as in Lemma~\ref{lem:transition}. Zero local outcomes on the support can be omitted. Refine every final ancillary discard by a computational-basis measurement of those discarded registers before tracing them out. The sum of the resulting positive output density operators is supported on the pure target ray, so each nonzero refined outcome has that same ray on the designated output qubits. This refinement uses only allowed operations and makes each terminal cumulative local map square on the two-dimensional logical input and designated output. A terminal-compressible node is a pair whose projective row modules match a rational square similitude pair taking $X$ to the ray of $Y$; Corollary~\ref{cor:compression} gives sufficiency, and actual square-output terminal branches give necessity. The root data are $(\R^2,1;\R^2,1)$.
+
+\subsection{The global target torus}
+
+Take a baseline rational similitude pair $A_0,B_0$ of Section~10.2, so $A_0XB_0^T=b_0Y$. All successful pairs, up to independent nonzero scalar multiples, are
+\[
+ (A_0g,B_0h),\qquad h^T=X^{-1}g^{-1}X,
+\]
+where $g$ is in the projective rational similitude centralizer of the left traceless Hermitian $H=XX^*-I/2$. Indeed the product relation fixes $h$ projectively, and the two similitude equations imply $g^{-1}XX^*g^{-*}$ proportional to $XX^*$; taking traces, using $g^*g=n_gI$, forces commutation after scaling. The converse follows by multiplying the same identities. Since $H^2=\Delta I$ with $\Delta$ totally positive nonzero, the centralizer is $K[H]$; the similitude condition on $xI+yH$ is $\bar xy+\bar yx=0$. The same split-component chart as in Section~10.2 shows that projectively these are $I+itH$ with $t\in F$, or $H$ when $x=0$. Define the quadratic CM extension
+\[
+ L_0=F(\xi),\qquad \xi^2=-\Delta.
+\]
+It is a field because $-\Delta$ is negative at both real places. The projective group is the torus $T(F)=L_0^\times/F^\times$ under $\xi\mapsto iH$, equivalently the norm-one elements $u=z/\bar z$ of $L_0$ by Hilbert 90 (explicitly $z=1+u$ unless $u=-1$, when $z=\xi$). The same descriptions hold locally in the quadratic field or split algebra.
+
+Right multiplication of logical codes by $g,h$ preserves the normalized encoded state since $gXh^T=X$, and commutes with each physical local Kraus action. It preserves successful terminal pairs and therefore reachability. If rational multiplication yields nonintegral arrays, clear the transformed root-code lattices by a nonzero scalar on each actor. Every descendant remains integral because its row module is a submodule; these scalar changes preserve the normalized ray and normalized budgets below. Lattices and Gram scalars transform as $L_A\mapsto L_Ag$, $a\mapsto n_ga$ and respectively for $B$. Rescaling by separate nonzero scalars also preserves the ray, with the corresponding norm factor on the Gram. We use these as coordinate changes, not as free physical gates.
+
+\subsection{Local projective lattice trees and the finite prime set}
+
+For an odd prime $P$ of $\R$ over $\mathfrak q$ of $\RF$, transpose row lattices to column lattices $\ell=L^T$. The local tree \cite{trees} has vertices their homothety classes; adjacent representatives satisfy index equal to the residue cardinality between $\pi\ell$ and $\ell$. Distance is the difference of relative Smith exponents. Linear invertible maps and bilinear lattice duality $\ell\mapsto\ell^\vee$ act by isometries. In relative diagonal coordinates the sum takes coordinatewise minima of exponents, so the projective class of a sum lies in the geodesic hull of the classes summed. A ball is geodesically convex by uniqueness of paths. A split diagonal torus translates along its eigenline apartment; if an element has nonzero translation length $k$, then $d(v,gv)=k+2d(v,\text{axis})$. This follows by the path through the projections of $v,gv$ on the axis.
+
+At any square terminal pair,
+\[
+ \ell_A=A^TO_P^2,\quad
+ \ell_B=B^TO_P^2=cX^{-1}A^{-1}YO_P^2.
+\]
+Fix $s_P\ge0$ with $\pi^{s_P}O_P^2\subseteq YO_P^2\subseteq O_P^2$. Then
+$d([\ell_B],[X^{-1}\ell_A^\vee])\le s_P$.
+For a nonsplit base place define $x=[\ell_A]$, $y=[(X\ell_B)^\vee]$ in the same tree. A split base place has two component lattices over $F_{\mathfrak q}$; identify both trees and define
+\[
+ x_+=[\ell_{A,+}],\quad x_-=[\ell_{A,-}^\vee],\quad
+ y_+=[(X_+\ell_{B,+})^\vee],\quad y_-=[X_-\ell_{B,-}].
+\]
+At a square terminal $A_-^T A_+=aI$, so $x_+=x_-$; the terminal distance bound then gives $d(x_i,y_j)\le s_{P_j}$ for all sign pairs. Put $C_{\mathfrak q}=\max_{P\mid\mathfrak q}s_P$. These cross-party bounds hold at every viable node by backward induction: a changing actor's coordinate is in the hull of the corresponding child coordinates by the row sum of Lemma~\ref{lem:transition}, including after duality or linear isometries, while the remote coordinate is unchanged. The ball about that remote coordinate is convex. At a split base place all coordinates are consequently at distance at most $2C_{\mathfrak q}$ from $x_+$. We do not assume $x_+=x_-$ at intermediate nodes.
+
+Choose a finite set $\mathcal S$ of odd base primes containing the denominator and determinant nonunit places of $X,Y,A_0,B_0$, and the denominator places of $H$ and nonunit places of $\Delta$. This is computable by factorization of ideals. Outside $\mathcal S$, $C_{\mathfrak q}=0$, both $X,Y$ are locally unimodular, and the baseline pair is projectively full. Zero cross distances mean all transformed coordinates coincide. When a single actor changes, the remote coordinate is fixed, so every viable child must have the same class there as its parent. From the root, every viable projective lattice is full outside $\mathcal S$. Actual scalar lattice homotheties need not be full, and may have arbitrary outside-prime valuations; we address these below.
+
+\subsection{Bounded local tubes and a finite global quotient}
+
+The torus action maps $\ell_A$ to $g^T\ell_A$ and $\ell_B$ to $X^{-1}g^{-1}X\ell_B$. In the nonsplit transformed coordinates it acts by $g^T$ on both. At a split place it acts on the plus coordinates by $g_+^T$, on the minus by $g_-^{-1}$, projectively the same because $g_-^Tg_+=n_gI$. Thus all coordinates in the reference tree move together. The reference actor coordinate $x$ (or $x_+$) of a terminal node is in the local $T(F_{\mathfrak q})$ orbit of $x_0=[A_0^TO_P^2]$ (the plus prime in the split case). At every viable node it lies in that orbit's geodesic hull by the same backward induction, and all other transformed coordinates are within $2C_{\mathfrak q}$ of it.
+
+If $L_0\otimes F_{\mathfrak q}$ is a quadratic field (possibly ramified), $T(F_{\mathfrak q})$ is compact: scale a representative's valuation to one of finitely many values modulo the ramification degree, leaving a compact unit group. Its orbit in the discrete tree is finite. An effective enclosing ball can be found by enumerating bounds $B\ge0$ and using the first-order $\mathbb Q_p$ decision theorem to test whether every nonzero pair $\alpha,\beta\in F_{\mathfrak q}$ gives a reference class $[(\alpha I+\beta iH)^TA_0^TO_P^2]$ within radius $B$ of the full lattice. Express this as the existence of a nonzero local scalar $s$ giving the sandwich $\pi^BO_P^2\subseteq s(\alpha I+\beta iH)^TA_0^TO_P^2\subseteq O_P^2$, using matrix inverses and integrality. The field case ensures the matrix invertible; the same field interpretations as in Theorem~\ref{thm:decision} apply. Compactness guarantees termination of the bound search. The orbit hull is inside that ball and is invariant under the compact local torus, although the particular enclosing ball need not itself be invariant. If an invariant finite candidate region is desired, enumerate the vertices in the enclosing ball and test orbit membership by the same first-order integrality test, now existential in the torus parameters; take the finite geodesic hull of the resulting orbit and its $2C_{\mathfrak q}$-neighborhood. Both sets are invariant, and the enclosing-ball enumeration below may equally be used as a finite superset of the latter.
+
+If the local torus is split, it translates along the apartment of the two eigenlines of $iH$. Its orbit hull is contained in the tube of radius $R_{\mathfrak q}=d(x_0,\text{axis})$ about that axis. Tubes are convex by uniqueness of tree paths and projection to the axis. The remaining direction is infinite, so we quotient using actual global symmetries.
+
+Let $T_{\mathcal S}$ be the subgroup of $T(F)$ whose projective action fixes the full lattices at all odd places outside $\mathcal S$ (then both actor sides do, since $X$ is unimodular there). Outside $\mathcal S$, the order $O[\xi]$ is maximal \emph{\'etale} by the unit discriminant $-4\Delta$; the representation is integral. At a field place every projective torus class has a unit representative and its norm-one $u=z/\bar z$ is automatically a local unit. At a split torus place the eigenprojections are integral and distinct modulo the prime, so a diagonal action fixes the full class exactly when its ratio of eigenvalue valuations is zero, equivalently $u$ is a unit at both torus primes. Hence $T_{\mathcal S}$ corresponds exactly to the norm-one $\mathcal S'$-units in $L_0$, for $\mathcal S'$ the primes above $\mathcal S$ and above two. Compute generators by the unit algorithms already used in Section~10.3.
+
+For each $\mathfrak q\in\mathcal S$ where the torus splits, choose one prime $\mathfrak p$ of $L_0$ over it. Choose a positive integer $e_{\mathfrak p}$ with $\mathfrak p^{e_{\mathfrak p}}=(\alpha)$. The norm-one element $u_{\mathfrak q}=\alpha/\bar\alpha$ translates at that reference place by length $k_{\mathfrak q}=|v_{\mathfrak p}(u_{\mathfrak q})|=v_{\mathfrak p}(\alpha)=e_{\mathfrak p}>0$ (its split eigenvalue ratio), and has zero translation at every other split place. The extension $K_P/F_{\mathfrak q}$ is unramified or trivial at odd places, so local valuations carry no extra ramification factor. The subgroup $\Gamma$ generated by these elements is freely generated by their independent translation vectors. It acts on tuples by genuine global torus actions, preserving reachability and the full classes outside $\mathcal S$.
+
+For effective finite enumeration at each split reference place, calculate a representative matrix of $u_{\mathfrak q}$ by Hilbert 90. Enumerate finite balls until locating $v$ with the exact displacement $d(v,gv)=k_{\mathfrak q}$; the displayed displacement formula says this equality, rather than an approximate threshold, is equivalent to membership in the axis. Compute $R_{\mathfrak q}=(d(x_0,gx_0)-k_{\mathfrak q})/2$. Choose the $k_{\mathfrak q}$ consecutive vertices from $v$ toward $gv$, excluding $gv$. Each reference vertex has a unique projection onto the axis, and a unique power of the translation places it in this fundamental segment. Other generators have zero translation there and do not change the axis projection. Therefore one can normalize independently at the finitely many split reference places. Enumerate all vertices within radius $R_{\mathfrak q}$ of the segment projecting into it, then all other transformed coordinates within $2C_{\mathfrak q}$ and satisfying the cross-distance tests. At compact reference places enumerate the ball bound enlarged by $2C_{\mathfrak q}$. This finite set contains representatives of all viable states modulo $\Gamma$; it may contain extra states.
+
+All finite tree balls and distances are effective by residue-field line enumeration and relative Smith exponents. Projection to the fundamental segment can be checked by finite paths and the displayed displacement formula; approximate local algebraic entries only to the finite residue precision needed. At the global level, projective row lattices are determined by their local projective classes, because all fractional ideals of $\R$ are principal: local homotheties can be glued as a principal fractional ideal. To construct a representative, choose at the finitely many exceptional primes actual integral local lattices containing $D O_P^2$ for a common odd rational integer $D$, impose their residue submodule constraints in $\R^2/D\R^2$ by CRT, and take the inverse image and an integral row basis. Thus there are finitely many computable representatives of lattice-pair states. We use actual global pairs in what follows.
+
+Terminal states are exactly the $T_{\mathcal S}$ orbit of the baseline pair modulo $\Gamma$: every terminal with full outside classes is such a global torus image, and vice versa. Compute this subset by orbit traversal with the finitely many $T_{\mathcal S}$ generators and their inverses, normalizing after every step. It stays in the finite candidate set by the preceding necessary bounds. Splitting at dyadic places may make $T_{\mathcal S}/\Gamma$ infinite, but the orbit of this lattice-pair state in the finite candidate set is still finite; only that orbit, not the quotient group, is enumerated. This is a global orbit computation, not a local-to-global orbit existence assertion.
+
+\subsection{Oriented children and normalization of scalar budgets}
+
+For an Alice step the actual remote lattice must be unchanged. For each normalized child orbit, at most one $\Gamma$ exponent tuple takes its remote projective coordinates to the parent's: at each split place compare the axis projections of one remote reference coordinate, requiring the difference to be a multiple of $k_{\mathfrak q}$. Apply the determined powers and test all remote components for equality. At compact places there is no exponent. When all remote projective classes agree, a global scalar makes the remote actual lattice equal to the parent's by principality. Thus there is a finite effective list of oriented actor child projective lattices; the same construction works for Bob. This uses only the quotient by $\Gamma$, not by all local torus symmetries.
+
+For each oriented actor class choose its largest homothetic actual sublattice $L_i^{\max}\subseteq L$ of the parent lattice. At each odd prime the least scalar valuation giving inclusion is obtained from relative Smith exponents; glue by principal ideals, taking equality outside $\mathcal S$. Every other homothetic sublattice is $c_iL_i^{\max}$ for some nonzero $c_i\in\R$. Put
+\[
+ r_i=I(L_i^{\max})/I(L).
+\]
+This is an integral ideal supported on $\mathcal S$: if $S_i=TS$ are row bases with $T$ integral, the integrality of $aS_i^{-*}S_i^{-1}$ implies that of $T^*(aS_i^{-*}S_i^{-1})T=aS^{-*}S^{-1}$; outside $\mathcal S$ the lattices agree. For a selected list the exact row-join test is $\sum_iL_i^{\max}=L$. If actual smaller sublattices span $L$, their maximals also do; conversely maximal choices are allowed, so no converse to the geodesic-hull property is used.
+
+Choose a totally positive generator $g_L$ of the nonzero ideal $I(L)$ (the signs of generators can be adjusted independently by $-1,1+\sqrt2$). Write the scalar as $a=g_L\alpha$ with totally positive $\alpha\in\RF$. The ideal of $\alpha$ is invariant under scalar homothety and under the rational similitude action after reparametrization:
+$I(cL)=c\bar c I(L)$ and $I(Lg)=n_gI(L)$ by the inverse-basis formula, with the same Gram scaling. Changing the positive generator changes $\alpha$ only by a positive unit, itself a norm of a ring unit, which does not change the ray or row module. Similarly let $\beta$ be Bob's normalized budget.
+
+Winning is upward closed under divisibility of the budget ideals (larger scalar multiples have larger valuations), at the same branching depth. If a budget is winning, multiply every scalar of that actor in its finite lattice tree by a fixed totally positive $t\in\RF$. Lattices and remote scalar data remain unchanged, the local scalar sum equations are homogeneous, each code remains admissible and terminal compression depends only on projective classes. The exact transition lemma realizes the modified tree without adding depth. Thus extra factors never obstruct success, independently on both sides. Without a depth restriction the same conclusion also follows by compressing a larger code to the smaller ray using a primitive stack of scalar multiples and stable equivalence.
+
+\subsection{The exact scalar-budget recursion and termination}
+
+Let $m=|\mathcal S|$ and record the normalized scalar budgets by their vectors of valuations in $\mathbb N^m$ on $\mathcal S$. Despite unbounded possible outside-prime factors, we show by finite-depth induction that success depends \emph{only} on the $2m$ recorded valuations. Terminal states accept every admissible pair of budgets by Corollary~\ref{cor:compression}; nonterminal states accept none at depth zero. The successful sets are upward closed, and hence represented by finite minimal antichains by Dickson's lemma.
+
+Given the previous-stage antichains, enumerate the oriented actor child classes for each parent. For an Alice step form the finite list of each orientation $i$ paired with every minimal winning child pair $(u_i,v_i)$ (Alice and Bob valuation vectors). Choose any nonempty subset of this list with $\sum_i L_i^{\max}=L$. Repetition of identical entries does not matter. With $r_i$ also denoting its valuation vector, add the predecessor candidate
+\begin{equation}\label{eq:pred}
+ u=\min_i(r_i+u_i),\qquad v=\max_i v_i,
+\end{equation}
+where minima and maxima are componentwise. Take upward closures, union with the previous stage, and do the analogous Bob steps.
+
+To prove necessity, consider an actual next instrument whose children have successful continuations at the previous depth. Their normalized pairs dominate listed minimal vectors. Bob's unchanged budget dominates every $v_i$. The actual child lattice is $c_iL_i^{\max}$, so the normalization ideal is multiplied by the integral norm $c_i\bar c_i$. The valuations of the actual contribution to Alice's scalar sum relative to $g_L$ therefore dominate $r_i+u_i$. The valuations of the sum dominate their componentwise minimum by the nonarchimedean inequality. The maximal row sum is $L$. Omitting duplicate oriented minimal pairs changes neither row sum nor min/max; the recorded parent budgets hence dominate a candidate in (\ref{eq:pred}).
+
+For sufficiency choose such a list and any actual parent scalar pair with recorded valuations dominating (\ref{eq:pred}), with arbitrary outside-$\mathcal S$ factors. Use maximal child lattices and the unchanged actual remote budget. For each child choose a totally positive element $\alpha_i$ with ideal valuations exactly $u_i$ on $\mathcal S$ and zero outside (possible by principality and sign units). By the depth induction this child is winning with $\alpha_i$ and the actual remote budget. Set $d_i=g_{L_i^{\max}}\alpha_i$. The gcd ideal of these $d_i$ is $g_L$ times the ideal with valuations $\min_i(r_i+u_i)$ on $\mathcal S$ and zero elsewhere. Thus the actual parent's scalar $a$ lies in the globally generated ideal $\sum_i d_i\RF$. Solve $\sum_i d_it_i=a$ in $\RF$ by B\'ezout. At each real embedding this equation has a strictly positive real solution (divide $a$ equally among the terms). Lemma~\ref{lem:round} gives totally positive exact $t_i$. Enlarging each child scalar to $a_i=d_it_i$ preserves winning by upward closure. They sum to $a$ and their maximal row lattices span $L$. Lemma~\ref{lem:transition} constructs an actual complete local instrument on any parent code. Each child now has its winning continuation. This proves sufficiency and, in particular, the removal of all outside-prime scalar factors from the recorded budgets. Bob's case is symmetric.
+
+The recursion thus computes precisely finite-depth reachability, counting terminal compression as depth zero (it is itself a finite protocol). Every actual viable node obeys the finite candidate bounds already proved, and ordinary finite protocol depth gives the reverse inclusion. Conversely every predecessor insertion constructs finite children and a finite exact protocol. Candidate states which are not viable cannot falsely become winning, since the row-join, scalar and terminal tests construct real protocols.
+
+Finally, by Dickson's lemma each upward subset of $\mathbb N^{2m}$ is generated by finitely many minima. An increasing sequence of such sets stabilizes: its union has finitely many minima, all appearing by some finite stage. A finite product of these posets likewise has the ascending-chain condition. Iteration of the explicit finite predecessor operations therefore halts when all antichains are unchanged, a decidable test on finite vectors. For the root, both lattice classes are full and both budgets are the unit ideal, giving the all-zero valuation vector. If its normalized state is outside the necessary bounds reject; otherwise accept exactly when the zero vector is in its stabilized winning set. Together with the earlier cases this proves Theorem~\ref{thm:full-locc}.
+
+The algorithm distinguishes the p-adic ideals used for finite bookkeeping from real conditional probabilities. It avoids bounding conditional valuations (which can decrease), uses no unproved square-ancestor reduction, and does not replace the actual global terminal orbit by local orbit tests. All positive answers yield a finite exact protocol via the stable code construction, although the size of the finite enumeration, its stabilization depth and circuit complexity are not bounded here. No general higher-dimensional arbitrary two-way decision follows.
+
+
+\subsection{An explicit equal-spectrum separation of SEP and finite LOCC}
+\begin{proposition}\label{prop:sep_not_locc}
+There are normalized full-rank nonuniform equal-spectrum two-qubit ring coefficient matrices $X,Y$ for which a complete deterministic six-branch ring SEP instrument exists, but no deterministic finite exact Clifford--$T$ LOCC protocol exists, including arbitrary local clean ancillary qubits and refined discards.
+\end{proposition}
+\begin{proof}
+Let $H_2=\frac1{\sqrt2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ and $T_2=\operatorname{diag}(1,\omega)$. Define
+\[
+ \binom a c=(H_2T_2)^{4368}\binom{1}{1}/\sqrt2,\qquad
+ v=\binom{1}{8},\quad w=\binom{7}{4},\quad
+ v_\perp=\binom{-8}{1},\quad w_\perp=\binom{-4}{7}.
+\]
+Both vector pairs are primitive orthogonal bases of squared norms $65$. Put $P_v=vv^T/65$, $P_w=ww^T/65$ and
+\[
+ X=aI+(c-a)P_v,\qquad Y=aI+(c-a)P_w.
+\]
+The specified power is the identity modulo $65\R$; hence $a,c$ are congruent to $1/\sqrt2$ modulo $65\R$, so both are nonzero and $X,Y$ integral. In the power basis $1,\omega,\omega^2,\omega^3$ modulo $11\R$, the respective coefficient tuples of $a,c$ are $(3,1,9,9),(4,0,0,0)$, and $a\bar a-c\bar c$ reduces to $2$. These are exact finite modular identities, checked by the supplied repeated-squaring verifier with $\omega^4=-1$. Unitarity of the power gives $|a|^2+|c|^2=1$. Thus the two matrices have the same nonuniform positive spectrum of squared singular values.
+
+Consider the orthogonal matrices
+\[
+ W_+=\frac{wv^T+w_\perp v_\perp^T}{65}
+   =\frac15\begin{pmatrix}3&4\\-4&3\end{pmatrix},
+\quad
+ W_-=\frac{wv^T-w_\perp v_\perp^T}{65}
+   =\frac1{13}\begin{pmatrix}-5&12\\12&5\end{pmatrix}.
+\]
+Writing $Q_+=5W_+$ and $Q_-=13W_-$, we have $YW_\pm=W_\pm X$ and $Q_+^TQ_+=25I$, $Q_-^TQ_-=169I$. The exact scalar identity
+\[
+ 625(195^2+15^2+6^2+1^2)+28561(16^2+9^2)=2^{25}
+\]
+provides the complete SEP instrument: for $k=195,15,6,1$ let $A=(k/(2^{12}\sqrt2))Q_+$, $B=Q_+$; for $k=16,9$ use the analogous pair with $Q_-$. Each matrix is in $\R$, each branch gives a nonzero scalar multiple of $Y$, and the scalar product effects sum to $I\otimes I$.
+
+There is no ring unitary $W$ intertwining $H_X=G_X-I/2$ and $H_Y=G_Y-I/2$. Such an intertwiner would send $v$ to $zw$ and $v_\perp$ to $z'w_\perp$. The vectors are primitive and $W,W^{-1}$ integral, so $z,z'$ are ring units. Equal norms force $z\bar z=z'\bar z'=1$. The sole prime above $2$ is conjugation-stable; hence norm-one ring units are ordinary integral algebraic units. All their conjugates have modulus one, so by Kronecker's theorem they are roots of unity, in this field eighth roots. Consequently
+\[
+ W=(z wv^T+z'w_\perp v_\perp^T)/65.
+\]
+Modulo any prime above $5$, the slopes $v_2/v_1$ and $w_2/w_1$ are opposite roots of $-1$, so their product is $1$. Each perpendicular vector reduces to minus its slope times the original vector. Integrality of $W$ therefore forces $z'/z=-1$ in that residue field. Modulo a prime above $13$ the slopes agree, giving $z'/z=1$. Distinct eighth roots remain distinct in odd characteristic, since $Z^8-1$ is separable there. This is impossible.
+
+For arbitrary finite exact LOCC, rather than just one-way or local-unitary conversion, use the rectangular prefix data of Theorem~\ref{thm:full-locc}. Equal Schmidt spectra force the scaled-isometry property on every nonzero prefix. All successful terminal square maps satisfy $AXB^T=\gamma Y$; as in the equal-spectrum branch description, $W=\bar B$ is a rational similitude intertwining $H_X,H_Y$ and $A$ is a scalar multiple of $YWX^{-1}$. But here the same spectral scalars $a,c$ give $YW=WX$, so $A$ is proportional to $W$ and $B$ to $\bar W$.
+
+For an odd prime $P$, compare the projective row-module class of Alice at $P$ with the conjugate of Bob's class at $\bar P$, using the conjugation isomorphism between the two completion rings and their lattice trees. At each terminal these classes agree. At any Alice step the remote class is unchanged, so by backward induction all nonzero child Alice lattices are locally homothetic to the same remote conjugate lattice; their sum is again in that projective class since homothetic lattices over a discrete valuation ring are nested. The row-join identity in Lemma~\ref{lem:transition} gives equality at the parent as well. The identical argument holds for Bob steps. This locks the two classes to each other throughout the tree, and each transition preserves both (the remote one is fixed). The root classes are the full lattices; therefore the terminal $W$ would have projectively full row lattices at every odd prime.
+
+By principality of $\R$, glue the finite nonzero homothety corrections into one scalar so that $W'\in\mathrm{GL}_2(\R)$ represents $W$. Its similitude factor $W'^*W'=bI$ is a totally positive unit of $\RF$. The norm-unit fact in Section~2 removes that factor by an exact ring scalar, giving a unitary ring intertwiner, already excluded. Thus no such protocol exists.
+\end{proof}
+
+The locking argument shows more generally that in the full-rank nonuniform equal-spectrum family $X=aI+(c-a)P$, $Y=aI+(c-a)Q$ for rank-one Hermitian projectors $P,Q$ with the same complex scalars $a,c$, finite exact ring LOCC is equivalent to existence of a ring unitary intertwiner of $P,Q$ (the converse is paired local unitaries). This is a special normal-form family, not a replacement for the general reachability algorithm.
+
+\subsection{A strict four-dimensional residue-kernel obstruction}
+\begin{proposition}\label{prop:d4strict}
+In dimension four there are normalized full-rank ring coefficient matrices with strict majorization at both embeddings and identical odd coefficient Smith ideals, whose centered reduced-Gram ideals on both sides are units, for which deterministic exact one-way LOCC is impossible in either orientation.
+\end{proposition}
+\begin{proof}
+Use $X=U/8$, $Y=V/(8\sqrt2)$ with integer matrices
+\[
+ U=\begin{pmatrix}
+ 0&2&1&-1\\0&1&4&3\\2&1&3&-2\\2&1&-3&0
+ \end{pmatrix},\qquad
+ V=\begin{pmatrix}
+ 1&-4&1&-4\\-4&4&-2&2\\0&4&1&4\\-2&2&3&-2
+ \end{pmatrix}.
+\]
+Their squared entry sums are $64,128$, determinants $112,28$. The eigenvalues of the normalized Grams, in decreasing order, lie in the following disjoint rational intervals (all endpoints divided by $1000$):
+\[
+\begin{array}{c|rrrr}
+X &(581,582)&(259,260)&(117,118)&(42,43)\\
+Y &(714,715)&(176,177)&(109,110)&(0,1).
+\end{array}
+\]
+For each displayed interval, evaluating $\det(SzI-1000M^TM)$ at the integer endpoints for $(M,S)=(U,64),(V,128)$ gives opposite signs (the accompanying exact integer verifier checks these determinants); degree four gives one root in each interval. Endpoint comparison proves all three proper inequalities strict. The other real embedding changes only the overall sign of $Y$, so gives the same spectra. The gcds of the integer minors of orders $1,2,3,4$ are $(1,1,2,112)$ and $(1,1,2,28)$, respectively; after inverting two these coincide as ideals. For both $M,S$ pairs the integer numerator matrices $4M^TM-SI$ and $4MM^T-SI$ of the centered Grams (with denominator $4S$) have entry gcd exactly $4$. Since $4S$ and $4$ are units in $\R$, the centered Gram ideals on both sides are unit ideals.
+
+Reduce at the odd prime $P$ of $\R$ obtained by the surjection to $\mathbb F_{49}=\mathbb F_7[i]$, $i^2=-1$, mapping $\sqrt2\mapsto3$ and $\omega\mapsto(1+i)/3$. Conjugation descends to $i\mapsto-i$ and $P$ is stable under it. The reductions of $X,Y$ both have rank three. Right and left null lines are generated, respectively, by
+\[
+\begin{array}{c|cc}
+ &\ker M&\ker M^T\\ \hline
+ U&(1,1,1,3)^T&(1,5,0,0)^T\\
+ V&(1,4,3,4)^T&(1,5,6,1)^T.
+\end{array}
+\]
+Their Hermitian squared norms in the residue field are $5,5$ for $U$ and $0,0$ for $V$. Thus both null lines of $X$ are nonisotropic and both of $Y$ isotropic. Exact finite identities are checked by the verifier.
+
+If Alice measures first, then Bob's deterministic correction on each nonzero full-rank intermediate state consists after refinement of Kraus matrices proportional to one invertible matrix. Completeness makes each nonzero correcting $B$ a ring similitude $B^*B=bI$. The branch equations $AXB^T=cY$ have $c\in\R$ and $\sum c\bar c=1$. At least one branch has $c\ne0$ modulo $P$. In that residue field $\operatorname{rank}B\ge3$ and $\operatorname{rank}(AX)=\operatorname{rank}X=3$. If $b=0$ modulo $P$, the image of $B$ would be totally isotropic and therefore of dimension at most two by nondegeneracy of the four-dimensional Hermitian pairing. Hence $b\ne0$ and $B$ is invertible in the residue field. Since $\ker X\subseteq\ker(AX)$ and both matrices have rank three, their kernels agree. Hence $\ker Y=B^{-T}\ker X$. In the conjugation-stable residue field, $BB^*=bI$ also holds because $B$ is invertible. Transposing gives $\bar B B^T=bI$, so $B^T$ is a Hermitian similitude and $B^{-T}$ multiplies squared norms by $b^{-1}$. It preserves isotropic versus nonisotropic lines, a contradiction. Transpose $X,Y$ to rule out the opposite communication orientation by their left kernels.
+\end{proof}
+
+This counterexample concerns both one-way orientations, not arbitrary two-way LOCC or SEP. The obstruction is a residue Hermitian kernel type invisible to the two elementary ideal tests; the full strict-interior module tests remain applicable.
+
+\subsection{Decision summary}
+For normalized qubit pairs, the following cases exhaust the decision procedure; all comparisons concern actual spectra at both real embeddings.
+\begin{center}
+\small
+\begin{tabular}{p{.25\linewidth}p{.19\linewidth}p{.21\linewidth}p{.21\linewidth}}
+\hline
+{\raggedright Case\par} & {\raggedright Ring SEP\par} & {\raggedright One-way exact LOCC\par} & {\raggedright Finite exact LOCC\par}\\
+\hline
+{\raggedright Rank-one target\par} & {\raggedright Yes\par} & {\raggedright Yes\par} & {\raggedright Yes\par}\\
+{\raggedright Rank-one source, full-rank target\par} & {\raggedright No\par} & {\raggedright No\par} & {\raggedright No\par}\\
+{\raggedright Full rank, majorization fails\par} & {\raggedright No\par} & {\raggedright No\par} & {\raggedright No\par}\\
+{\raggedright Full rank, both strict\par} & {\raggedright Two ideal tests\par} & {\raggedright Same tests\par} & {\raggedright Same tests\par}\\
+{\raggedright Uniform equal spectra\par} & {\raggedright Yes\par} & {\raggedright Yes\par} & {\raggedright Yes\par}\\
+{\raggedright Nonuniform equal spectra\par} & {\raggedright Local unit tests\par} & {\raggedright Exact LU; CM unit decision\par} & {\raggedright Finite lattice/ideal recursion\par}\\
+\hline
+\end{tabular}
+\end{center}
+The equal-spectrum rows use Theorems~\ref{thm:equalsep}, \ref{thm:equaloneway}, \ref{thm:full-locc} and Corollary~\ref{cor:equalonewaylu}. The models can genuinely differ by Proposition~\ref{prop:sep_not_locc}. In higher dimension the full-rank strict-interior one-way and SEP module decisions and the unimodular-source theorem remain as stated; the general higher-dimensional finite two-way decision is not obtained.
+
+\section{Scope, verification and contribution}
+All exact matrix statements use actual complete ring Kraus equations. Physical deterministic LOCC is established by the synthesis bridge in Lemma~\ref{lem:isometry}; SEP is a larger algebraic instrument model. In higher dimensions deterministic conversion with nonunimodular source is decided here for one-way and SEP only, under both strict majorization conditions and full rank. The source-unimodular theorem covers arbitrary finite LOCC including rank-deficient targets under strict majorization. The strict-interior two-qubit theorem removes the unimodular-source restriction in dimension two. All normalized two-qubit SEP and one-way LOCC conversions are decidable by Section~10. Theorem~\ref{thm:full-locc} also decides arbitrary finite two-way LOCC with clean ancillas for all normalized two-qubit pairs. Higher-dimensional general two-way and boundary classification remain open in this work. We neither identify SEP with LOCC in general nor infer conversion from coefficient Smith data or a single real embedding. The ring-specific ingredients include principality of the localized coefficient and fixed rings, surjectivity of the relative norm on totally positive units, the dyadic localization, strong approximation for the relevant special-unitary groups, effective local and unit arithmetic, and exact Clifford--$T$ synthesis. We do not claim an analogous decision for arbitrary coefficient rings or gate sets.
+
+The accompanying source checks include exact integer arithmetic verifiers for Propositions~\ref{prop:strict}, \ref{prop:sep_not_locc} and \ref{prop:d4strict}, and nine Lean modules replayed with Lean 4.28 and its pinned Mathlib. The first two check the centered branch factorization, ideal closure, completeness summation, actual coefficient-array product completeness, and the assembled implication from actual branch equations and explicit local cleared-inverse equations to centered Gram ideal inclusion. The third module verifies the exact special-unitary rotation identities, integral cleared matrix factorization, opposite-rotation diagonal effect sum and exact three-orbit source reconstruction used in the qubit classification, over an arbitrary commutative ring with the stated inverse identities. The fourth module verifies the actual traceless two-by-two square and anticommutator, equal-square and opposite-case intertwining, and exact matrix similitude identity used for the rational equal-spectrum branch. The fifth checks finite bases for upper sets in finite valuation-coordinate products and stabilization of increasing chains, including a finite family indexed by lattice states. The sixth checks the actual rectangular row-module sum identity from complete local Kraus equations, for arbitrary finite padded input and output dimensions. The seventh checks the actual coordinatewise min/max predecessor inequalities for finite lists and their necessity under increasing child valuations. The eighth verifies the actual two integer Gram identities, contact-vector actions and six-branch scalar-weight identity of Proposition~\ref{prop:sep_not_locc}; the ninth verifies the actual left/right null vectors, nonzero coordinates, squared norms and nonzero three-by-three minors modulo seven of Proposition~\ref{prop:d4strict}. It does not formalize the quadratic residue field extension or the similitude/LOCC argument. All nine modules passed strict compilation and native kernel replay from a fresh source-only closure; the 35 printed principal axiom inventories contain only standard axioms. These are finite algebraic and order-theoretic components of Theorem~\ref{thm:full-locc}; they do not verify the entire reachability algorithm. The localized inverse specialization, archimedean cone arguments, strong approximation, local Hensel spectral frames, CM unit equations and finite residue reduction, stable rectangular Hermitian extension, lattice-state reduction and ideal-budget arithmetic, exact synthesis, arithmetic ring facts, local field decision and other theorems are written proofs or cited classical inputs, not represented as fully machine-formalized. The Lean axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no computation via a numerical SDP certifies the general decision theorems.
+
+The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting; Google Gemini assisted with mathematical critique and refinement. This manuscript is an unrefereed preprint dated 25 December 2026.
+
+\begin{thebibliography}{99}
+\bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439. \href{https://doi.org/10.1103/PhysRevLett.83.436}{doi:10.1103/PhysRevLett.83.436}.
+\bibitem{lopopescu} H.-K. Lo and S. Popescu, Concentrating entanglement by local actions: Beyond mean values, \emph{Phys. Rev. A} \textbf{63} (2001), 022301. \href{https://doi.org/10.1103/PhysRevA.63.022301}{doi:10.1103/PhysRevA.63.022301}.
+\bibitem{supergolden} O. Parzanchevski and P. Sarnak, Super-golden-gates for $\mathrm{PU}(2)$, \emph{Adv. Math.} \textbf{327} (2018), 869--901. \href{https://doi.org/10.1016/j.aim.2017.06.022}{doi:10.1016/j.aim.2017.06.022}.
+\bibitem{qutritgates} S. Evra and O. Parzanchevski, Arithmeticity, thinness and efficiency of qutrit Clifford+$T$ gates, \href{https://arxiv.org/abs/2401.16120v2}{arXiv:2401.16120v2} (2024).
+\bibitem{gheorghiu} V. Gheorghiu and R. B. Griffiths, Entanglement transformations using separable operations, \emph{Phys. Rev. A} \textbf{76} (2007), 032310. \href{https://doi.org/10.1103/PhysRevA.76.032310}{doi:10.1103/PhysRevA.76.032310}.
+\bibitem{giles} B. Giles and P. Selinger, Exact synthesis of multiqubit Clifford+$T$ circuits, \emph{Phys. Rev. A} \textbf{87} (2013), 032332. \href{https://arxiv.org/abs/1212.0506}{arXiv:1212.0506}.
+\bibitem{boykin} P. O. Boykin, T. Mor, M. Pulver, V. Roychowdhury and F. Vatan, On universal and fault-tolerant quantum computing: a novel basis and a new constructive proof of universality for Shor's basis, \emph{FOCS} (1999), 486--494.
+\bibitem{uhlmann} A. Uhlmann, S\"atze \"uber Dichtematrizen, \emph{Wiss. Z. Karl-Marx-Univ. Leipzig, Math.-Naturwiss. R.} \textbf{20} (1971), 633--637.
+\bibitem{bhatia} R. Bhatia, \emph{Matrix Analysis}, Springer, 1997.
+\bibitem{platonov} V. P. Platonov, The problem of strong approximation and the Kneser--Tits conjecture for algebraic groups, \emph{Math. USSR-Izv.} \textbf{3} (1969). \href{https://doi.org/10.1070/IM1969v003n06ABEH000838}{doi:10.1070/IM1969v003n06ABEH000838}.
+\bibitem{rapinchuk} A. S. Rapinchuk, On strong approximation for algebraic groups, in \emph{Thin Groups and Superstrong Approximation}, MSRI Publications \textbf{61} (2013), Theorem 2.3.
+\bibitem{axkochen} J. Ax and S. Kochen, Diophantine problems over local fields. III. Decidable fields, \emph{Ann. Math.} \textbf{83} (1966), 437--456. \href{https://doi.org/10.2307/1970476}{doi:10.2307/1970476}.
+\bibitem{cohen} H. Cohen, \emph{A Course in Computational Algebraic Number Theory}, Graduate Texts in Mathematics \textbf{138}, Springer, 1993.
+\bibitem{unitnorm} J.-F. Biasse, C. Fieker, T. Hofmann and A. Page, Norm relations and computational problems in number fields, \emph{J. London Math. Soc.} \textbf{105} (2022), 2373--2414. \href{https://doi.org/10.1112/jlms.12563}{doi:10.1112/jlms.12563}.
+\bibitem{witt} W. Scharlau, \emph{Quadratic and Hermitian Forms}, Grundlehren der mathematischen Wissenschaften \textbf{270}, Springer, 1985, Chapter~8. \href{https://doi.org/10.1007/978-3-642-69971-9}{doi:10.1007/978-3-642-69971-9}.
+\bibitem{trees} J.-P. Serre, \emph{Trees}, Springer, 1980, Chapter~II. \href{https://doi.org/10.1007/978-3-642-61856-7}{doi:10.1007/978-3-642-61856-7}.
+\bibitem{macintyre} A. Macintyre, On definable subsets of $p$-adic fields, \emph{J. Symbolic Logic} \textbf{41} (1976), 605--610. \href{https://doi.org/10.2307/2272038}{doi:10.2307/2272038}.
+\end{thebibliography}
+\end{document}

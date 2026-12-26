@@ -1,5 +1,7 @@
 # Arithmetic Nielsen theory and exact two-way entanglement conversion
 
+**Revision of 26 December 2026.** The four-dimensional one-way obstruction in Arithmetic Nielsen is the starting example of [ArithmeticTwoWay](ArithmeticTwoWay.pdf), which constructs the two-stage protocol. The equal-spectrum separation concerns a different pair. The companion receives only the byline, dedication and disclosure update.
+
 **Ali Reza Motavalli** · Independent researcher · Unrefereed research preprints
 
 ## Exact Clifford–T entanglement conversion can require two-way classical communication
@@ -33,6 +35,12 @@ See [VERIFICATION.md](VERIFICATION.md) and the archive's instructions for the pi
 
 ## Author contribution and assistance
 
-The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed research preprint; the manuscripts are open to critical scrutiny.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed research preprint; the manuscripts are open to critical scrutiny.
 
 Original materials are licensed under CC BY 4.0; see [LICENSE](LICENSE).
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.

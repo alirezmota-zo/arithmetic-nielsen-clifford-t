@@ -13,8 +13,8 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Id}{I}
 \title{Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: 0009-0002-7640-125X.}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -67,7 +67,7 @@ For clarity, a rank-one orthogonal projector over $\R$ has a unit vector represe
 A finite ring Kraus stack $V=(K_1^T,\ldots,K_m^T)^T$ with $V^*V=I$ is realizable by exact Clifford--$T$ gates with clean ancillas and a computational-basis outcome register.
 \end{lemma}
 \begin{proof}
-Pad label and output registers to power-of-two dimension. Apply the unit-column reductions of Giles and Selinger \cite{giles} successively in unused coordinates, preserving earlier columns. This extends the stack to a unitary over $\R$, synthesizable with clean ancilla by their exact synthesis theorem. Measuring the label realizes the stack. This is an application of their theorem, not a new synthesis result.
+Pad label and output registers to power-of-two dimension. Apply the unit-column reductions of Giles and Selinger \cite{giles} successively in unused coordinates, preserving earlier columns. This extends the stack to a unitary over $\R$, synthesizable with clean ancilla by their exact synthesis theorem. Measuring the label realizes the stack.
 \end{proof}
 
 \section{The centered Gram obstruction}
@@ -650,6 +650,8 @@ If Alice measures first, then Bob's deterministic correction on each nonzero ful
 
 This counterexample concerns both one-way orientations, not arbitrary two-way LOCC or SEP. The obstruction is a residue Hermitian kernel type invisible to the two elementary ideal tests; the full strict-interior module tests remain applicable.
 
+For this same four-dimensional pair, the companion \cite{twoway} constructs an exact finite two-stage protocol and strengthens the one-way obstruction to cover catalysts under its hypotheses. The equal-spectrum separation elsewhere in this paper concerns a different pair.
+
 \subsection{Decision summary}
 For normalized qubit pairs, the following cases exhaust the decision procedure; all comparisons concern actual spectra at both real embeddings.
 \begin{center}
@@ -674,16 +676,18 @@ All exact matrix statements use actual complete ring Kraus equations. Physical d
 
 The accompanying source checks include exact integer arithmetic verifiers for Propositions~\ref{prop:strict}, \ref{prop:sep_not_locc} and \ref{prop:d4strict}, and nine Lean modules replayed with Lean 4.28 and its pinned Mathlib. The first two check the centered branch factorization, ideal closure, completeness summation, actual coefficient-array product completeness, and the assembled implication from actual branch equations and explicit local cleared-inverse equations to centered Gram ideal inclusion. The third module verifies the exact special-unitary rotation identities, integral cleared matrix factorization, opposite-rotation diagonal effect sum and exact three-orbit source reconstruction used in the qubit classification, over an arbitrary commutative ring with the stated inverse identities. The fourth module verifies the actual traceless two-by-two square and anticommutator, equal-square and opposite-case intertwining, and exact matrix similitude identity used for the rational equal-spectrum branch. The fifth checks finite bases for upper sets in finite valuation-coordinate products and stabilization of increasing chains, including a finite family indexed by lattice states. The sixth checks the actual rectangular row-module sum identity from complete local Kraus equations, for arbitrary finite padded input and output dimensions. The seventh checks the actual coordinatewise min/max predecessor inequalities for finite lists and their necessity under increasing child valuations. The eighth verifies the actual two integer Gram identities, contact-vector actions and six-branch scalar-weight identity of Proposition~\ref{prop:sep_not_locc}; the ninth verifies the actual left/right null vectors, nonzero coordinates, squared norms and nonzero three-by-three minors modulo seven of Proposition~\ref{prop:d4strict}. It does not formalize the quadratic residue field extension or the similitude/LOCC argument. All nine modules passed strict compilation and native kernel replay from a fresh source-only closure; the 35 printed principal axiom inventories contain only standard axioms. These are finite algebraic and order-theoretic components of Theorem~\ref{thm:full-locc}; they do not verify the entire reachability algorithm. The localized inverse specialization, archimedean cone arguments, strong approximation, local Hensel spectral frames, CM unit equations and finite residue reduction, stable rectangular Hermitian extension, lattice-state reduction and ideal-budget arithmetic, exact synthesis, arithmetic ring facts, local field decision and other theorems are written proofs or cited classical inputs, not represented as fully machine-formalized. The Lean axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no computation via a numerical SDP certifies the general decision theorems.
 
-The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting; Google Gemini assisted with mathematical critique and refinement. This manuscript is an unrefereed preprint dated 25 December 2026.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-\begin{thebibliography}{99}
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique and refinement. This manuscript is an unrefereed preprint revised 26 December 2026.
+
+\small\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439. \href{https://doi.org/10.1103/PhysRevLett.83.436}{doi:10.1103/PhysRevLett.83.436}.
 \bibitem{lopopescu} H.-K. Lo and S. Popescu, Concentrating entanglement by local actions: Beyond mean values, \emph{Phys. Rev. A} \textbf{63} (2001), 022301. \href{https://doi.org/10.1103/PhysRevA.63.022301}{doi:10.1103/PhysRevA.63.022301}.
 \bibitem{supergolden} O. Parzanchevski and P. Sarnak, Super-golden-gates for $\mathrm{PU}(2)$, \emph{Adv. Math.} \textbf{327} (2018), 869--901. \href{https://doi.org/10.1016/j.aim.2017.06.022}{doi:10.1016/j.aim.2017.06.022}.
 \bibitem{qutritgates} S. Evra and O. Parzanchevski, Arithmeticity, thinness and efficiency of qutrit Clifford+$T$ gates, \href{https://arxiv.org/abs/2401.16120v2}{arXiv:2401.16120v2} (2024).
 \bibitem{gheorghiu} V. Gheorghiu and R. B. Griffiths, Entanglement transformations using separable operations, \emph{Phys. Rev. A} \textbf{76} (2007), 032310. \href{https://doi.org/10.1103/PhysRevA.76.032310}{doi:10.1103/PhysRevA.76.032310}.
 \bibitem{giles} B. Giles and P. Selinger, Exact synthesis of multiqubit Clifford+$T$ circuits, \emph{Phys. Rev. A} \textbf{87} (2013), 032332. \href{https://arxiv.org/abs/1212.0506}{arXiv:1212.0506}.
-\bibitem{boykin} P. O. Boykin, T. Mor, M. Pulver, V. Roychowdhury and F. Vatan, On universal and fault-tolerant quantum computing: a novel basis and a new constructive proof of universality for Shor's basis, \emph{FOCS} (1999), 486--494.
+\bibitem{boykin} P. O. Boykin, T. Mor, M. Pulver, V. Roychowdhury and F. Vatan, \emph{On universal and fault-tolerant quantum computing} (1999), \href{https://arxiv.org/abs/quant-ph/9906054}{arXiv:quant-ph/9906054}.
 \bibitem{uhlmann} A. Uhlmann, S\"atze \"uber Dichtematrizen, \emph{Wiss. Z. Karl-Marx-Univ. Leipzig, Math.-Naturwiss. R.} \textbf{20} (1971), 633--637.
 \bibitem{bhatia} R. Bhatia, \emph{Matrix Analysis}, Springer, 1997.
 \bibitem{platonov} V. P. Platonov, The problem of strong approximation and the Kneser--Tits conjecture for algebraic groups, \emph{Math. USSR-Izv.} \textbf{3} (1969). \href{https://doi.org/10.1070/IM1969v003n06ABEH000838}{doi:10.1070/IM1969v003n06ABEH000838}.
@@ -694,5 +698,6 @@ The author contributed to problem selection, critical interrogation of intermedi
 \bibitem{witt} W. Scharlau, \emph{Quadratic and Hermitian Forms}, Grundlehren der mathematischen Wissenschaften \textbf{270}, Springer, 1985, Chapter~8. \href{https://doi.org/10.1007/978-3-642-69971-9}{doi:10.1007/978-3-642-69971-9}.
 \bibitem{trees} J.-P. Serre, \emph{Trees}, Springer, 1980, Chapter~II. \href{https://doi.org/10.1007/978-3-642-61856-7}{doi:10.1007/978-3-642-61856-7}.
 \bibitem{macintyre} A. Macintyre, On definable subsets of $p$-adic fields, \emph{J. Symbolic Logic} \textbf{41} (1976), 605--610. \href{https://doi.org/10.2307/2272038}{doi:10.2307/2272038}.
+\bibitem{twoway} A. R. Motavalli, \href{https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t/blob/e4c675930685f5be7383a65f18029134f438c2c6/ArithmeticTwoWay.tex}{\emph{Exact Clifford--$T$ entanglement conversion can require two-way classical communication}}, preprint (2026).
 \end{thebibliography}
 \end{document}

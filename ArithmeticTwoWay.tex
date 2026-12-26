@@ -15,11 +15,11 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\g}{\overline{\phantom{a}}}
 \title{Exact Clifford--T entanglement conversion can require two-way classical communication}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: 0009-0002-7640-125X.}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
-\begin{center}\emph{For Zohre}\end{center}
+
 \begin{abstract}
 For unrestricted complex bipartite pure-state transformations, finite deterministic local conversion can be reduced to one-way classical communication. Exact implementation over the Clifford--$T$ gate ring changes this conclusion. We exhibit normalized full-rank states in local dimension four with all proper majorization inequalities strict in both real embeddings, connected by a finite deterministic two-stage protocol with opposite communication directions, but not by any finite one-way protocol in either orientation. The one-way obstruction persists after adjoining any normalized pure coefficient-ring catalyst, of arbitrary finite rectangular size, returned exactly and uncorrelated. The obstruction uses Hermitian reduced-Gram ranks over a conjugation-stable residue field, rather than complex Schmidt spectra or coefficient Smith ideals. The two-way construction uses an explicit finite exact instrument through a normalized intermediate state, with 948 direction records and positive scalar-square refinement. Tensoring with normalized Bell states extends the strict separation to every local dimension $2^n$, $n\ge2$. The concrete identities, catalyst-resistant one-way obstruction, strict physical spectra, finite complete instruments and clean-ancilla Clifford--$T$ implementation of both stages are checked in Lean, including finite named-wire gate semantics, arbitrary rectangular catalyst padding and the complex amplitude interpretation. The result concerns finite exact gate-ring conversion, not approximate or unrestricted complex-valued LOCC.
 \end{abstract}
@@ -168,7 +168,7 @@ The reductions of $U$ and $V$ both have rank three, and their left and right ker
 \]
 Rank three follows e.g. from nonzero $3\times3$ minors and the indicated kernels; the norms mean squared norms of the indicated generators modulo seven. The normalization factors are nonzero residue scalars. The image of $U$ is the orthogonal complement of a nonisotropic left kernel line; its restricted Hermitian form is nondegenerate of rank three. The image of $V$ is the orthogonal complement of an isotropic line; the radical of the restriction is this line and the restricted form has rank two. The transpose statements follow from the right kernels. Equivalently, in both orientations the residue Gram ranks of $X,Y$ are $3,2$, respectively. By Corollary~\ref{cor:catalyst}, the exact one-way impossibility therefore holds both ways and with every retained normalized pure $\R$-valued catalyst.
 
-For comparison, the integer gcds of the minors of orders $1,2,3,4$ of $U,V$ are $(1,1,2,112)$ and $(1,1,2,28)$; after inverting two their determinantal ideals coincide. The entries of $4M^TM-sI$ and $4MM^T-sI$ have gcd four in each case. Consequently the centered Gram ideals are units. Neither the complex Schmidt comparison nor these coefficient ideals can substitute for the residue Hermitian invariant. These are the data of the earlier strict four-dimensional obstruction \cite{prior}; the new catalyst proof uses Gram ranks and does not assume that a successful correcting operation is a unitary on its entire local space.
+For comparison, the integer gcds of the minors of orders $1,2,3,4$ of $U,V$ are $(1,1,2,112)$ and $(1,1,2,28)$; after inverting two their determinantal ideals coincide. The entries of $4M^TM-sI$ and $4MM^T-sI$ have gcd four in each case. Consequently the centered Gram ideals are units. Neither the complex Schmidt comparison nor these coefficient ideals can substitute for the residue Hermitian invariant. These are the data of the earlier strict four-dimensional obstruction \cite{prior}; the catalyst proof uses Gram ranks and does not assume that a successful correcting operation is a unitary on its entire local space.
 
 \section{A finite exact opposite-direction protocol}
 We now prove positive conversion, rather than infer it from majorization or from the failure of an obstruction. The construction uses explicit, finite ring data. The accompanying archive includes the exact 948-record certificate and a standalone integer checker; no numerical search is part of the verification.
@@ -270,7 +270,9 @@ The following list identifies principal declarations rather than treating all cl
 The main end-to-end mathematical bridge is the complete physical circuit expression implementing both constructive stages, with actual H/T/CNOT and clean-work semantics. The untrusted proposal process and a minimal gate-count question are not formalized. The unified one-way negative endpoint uses actual named-wire physical sender and conditioned receiver branches, their complete refined instruments and the specified pure output density, for either orientation and arbitrary normalized finite rectangular coefficient-ring catalysts padded into local qubit registers. The finite local-tree theorem verifies arbitrary-depth, varying-fanout adaptive trees on a fixed padded register. The chronological rearrangement of a one-way protocol is expressed in the written argument; we do not claim a general compiler for arbitrary external classical randomization or every possible interleaved LOCC protocol syntax.
 
 \section*{Acknowledgement}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique.
 
 \begin{thebibliography}{9}
 \bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439. \href{https://doi.org/10.1103/PhysRevLett.83.436}{doi:10.1103/PhysRevLett.83.436}.

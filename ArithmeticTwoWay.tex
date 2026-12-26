@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\g}{\overline{\phantom{a}}}
+\title{Exact Clifford--T entanglement conversion can require two-way classical communication}
+\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\emph{For Zohre}\end{center}
+\begin{abstract}
+For unrestricted complex bipartite pure-state transformations, finite deterministic local conversion can be reduced to one-way classical communication. Exact implementation over the Clifford--$T$ gate ring changes this conclusion. We exhibit normalized full-rank states in local dimension four with all proper majorization inequalities strict in both real embeddings, connected by a finite deterministic two-stage protocol with opposite communication directions, but not by any finite one-way protocol in either orientation. The one-way obstruction persists after adjoining any normalized pure coefficient-ring catalyst, of arbitrary finite rectangular size, returned exactly and uncorrelated. The obstruction uses Hermitian reduced-Gram ranks over a conjugation-stable residue field, rather than complex Schmidt spectra or coefficient Smith ideals. The two-way construction uses an explicit finite exact instrument through a normalized intermediate state, with 948 direction records and positive scalar-square refinement. Tensoring with normalized Bell states extends the strict separation to every local dimension $2^n$, $n\ge2$. The concrete identities, catalyst-resistant one-way obstruction, strict physical spectra, finite complete instruments and clean-ancilla Clifford--$T$ implementation of both stages are checked in Lean, including finite named-wire gate semantics, arbitrary rectangular catalyst padding and the complex amplitude interpretation. The result concerns finite exact gate-ring conversion, not approximate or unrestricted complex-valued LOCC.
+\end{abstract}
+
+\section{Introduction}
+For pure bipartite states, Nielsen's theorem \cite{nielsen} characterizes deterministic conversion by majorization of the ordered squared Schmidt coefficients. Lo and Popescu \cite{lopopescu} show how a general complex pure-state manipulation can be reduced to a one-way procedure. These theorems allow arbitrary complex local operations; imposing that every physical gate be realized exactly in a discrete universal gate set is a different requirement. In particular, the Clifford--$T$ set is approximately universal but its exact matrix entries belong to a specified number ring \cite{giles}.
+
+A previous arithmetic conversion study \cite{prior} gave strict-interior and equal-spectrum obstructions, and proved that in local dimension two the strict-interior finite exact one-way, finite two-way and separable models coincide. It also exhibited the explicit four-dimensional pair used below and ruled out exact one-way conversion in either orientation. Whether that pair admitted exact two-way conversion was left unresolved there. The present paper supplies a complete constructive finite two-stage protocol for that pair, a stronger catalyst-resistant one-way obstruction, and a fully checked clean-ancilla synthesis bridge for the constructed instruments. The earlier equal-spectrum separation of separable operations from all finite LOCC is a different pair; the pair studied here \emph{does} admit a finite LOCC protocol, hence a complete separable product instrument.
+
+\paragraph{Model.}
+Let
+\[
+ \omega=e^{\pi i/4},\qquad
+ K=\mathbb Q(\sqrt2,i),\qquad
+ \R=\mathbb Z[1/\sqrt2,i]=\mathbb Z[1/2,\sqrt2,i].
+\]
+The two embeddings of the real subfield send $\sqrt2$ to $\pm\sqrt2$ and fix $i$. A star denotes conjugate transpose for matrices, overline denotes complex conjugation, and superscript $T$ is transpose. For a coefficient matrix $M$ let $|M\rangle=\sum_{ab}M_{ab}|a\rangle|b\rangle$; its normalization is $\tr(M^*M)=1$. A physical product action $A\otimes B$ acts by $M\mapsto AMB^T$.
+
+The physical model permits arbitrary finite circuits in $H,T,\mathrm{CNOT}$, local ancillary qubits prepared in $|0\rangle$, computational-basis measurements, refined outcomes and discards, and finite classical outcome-dependent circuit selection. All amplitudes and conditional branch entries lie in $\R$. A deterministic transformation means the designated output has exactly the specified normalized pure density. One-way communication can have many messages within the same direction, but no response from the recipient; local instruments are allowed arbitrary finite refinements, not just a single measurement and unitary correction. We do not assert a classification with arbitrary extra external complex states or a general interleaved protocol-language theorem.
+
+\paragraph{Main result.}
+Here is the separation in a form that also fixes its catalyst and dimensional scope.
+\begin{theorem}\label{thm:main}
+For each $n\ge2$ there exist full-rank normalized coefficient matrices $X_n,Y_n\in M_{2^n}(\R)$ such that:
+\begin{enumerate}
+ \item $X_n^*X_n$ is strictly majorized by $Y_n^*Y_n$ at all proper partial sums, at both embeddings;
+ \item $|X_n\rangle$ can be converted deterministically to $|Y_n\rangle$ by two finite opposite-direction exact Clifford--$T$ instruments, with clean work ancillas and conditional local corrections;
+ \item there is no finite deterministic one-way exact Clifford--$T$ protocol in either orientation producing the same conversion, even if an arbitrary normalized finite pure coefficient-ring catalyst $C$ (possibly rectangular or rank deficient) is retained exactly in the product output.
+\end{enumerate}
+The construction for $n=2$ is explicit below; the higher-dimensional examples tensor it with $n-2$ normalized Bell pairs.
+\end{theorem}
+The assertion is a finite exact separation within the stated model. It does not impose any lower bound on approximation error, require the two-way protocol to be resource-optimal, or decide general higher-dimensional conversion.
+
+\section{A residue Gram-rank obstruction}
+The obstruction applies more generally than the exhibited square full-rank matrices. It is important to use Gram ranks, not just null vectors, because adjoining a rectangular or singular catalyst need not preserve null-line geometry.
+
+Let $R$ be a conjugation-stable subring of $\mathbb C$ admitting a conjugation-preserving map to a field $E$ with involution, and write $\widetilde M$ for reduction entrywise. We assume the associated fraction field is embedded in $\mathbb C$. The ring $\R$ above has such a map at an odd prime:
+\[
+ E=\F_7[i],\quad i^2=-1,\qquad \sqrt2\longmapsto3,\quad i\longmapsto i.
+\]
+The field has 49 elements, since $-1$ is not a square in $\F_7$; complex conjugation induces the nontrivial involution $i\mapsto-i$. Reduction of $1/\sqrt2$ is legitimate because $3\ne0$.
+
+\begin{lemma}[Residue rank obstruction]\label{lem:obstruction}
+Let $S,T$ be normalized coefficient matrices over $R$ of the same ordinary matrix rank and the same residue matrix rank. If
+\[
+ 0<\rank(\widetilde S^*\widetilde S)
+ \ne\rank(\widetilde T^*\widetilde T),
+\]
+a finite deterministic one-way instrument, with the right party measuring and the left party responding, is impossible. The instrument is allowed arbitrary complete conditional Kraus lists.
+\end{lemma}
+\begin{proof}
+Write $P_i$ for the transpose of the measuring party's refined Kraus matrix and $B_{ij}$ for the responding party's conditional Kraus matrix. They are allowed rectangular, with appropriate dimensions. Completeness is
+\[
+ \sum_i P_iP_i^*=I,\qquad
+ \sum_j B_{ij}^*B_{ij}=I\quad\text{for each }i.
+\]
+Deterministic pure output gives for every refined leaf
+\begin{equation}\label{eq:leaf}
+ B_{ij} S P_i=c_{ij}T.
+\end{equation}
+Indeed each positive rank-one summand of a rank-one output density must be on its support line. The proportionality coefficient lies in $R$ even if initially known only as a complex number: if $L=cT$ with $L,T$ over $R$, normalization gives $c=\tr(T^*L)\in R$.
+
+Put $p_i=\sum_j\bar c_{ij}c_{ij}$. Taking Gram matrices of \eqref{eq:leaf} and summing over $j$ gives
+\begin{equation}\label{eq:condgram}
+ (SP_i)^*(SP_i)=p_iT^*T.
+\end{equation}
+Taking traces and summing over $i$ gives $\sum_i p_i=1$, using both complete instruments and normalization. In particular some leaf has $\widetilde c_{ij}\ne0$: reduction of the displayed sum would otherwise give $0=1$.
+
+Fix such a leaf. Over the ordinary fraction field, $c_{ij}\ne0$ and rank equality of $S,T$ imply $\rank(SP_i)=\rank S$. There is a matrix $L$ over that field with $S=SP_i L$. Combining \eqref{eq:leaf} and \eqref{eq:condgram}, and multiplying the resulting cleared identity by $L^*$ and $L$, gives
+\begin{equation}\label{eq:cleared}
+ p_i S^*B_{ij}^*B_{ij}S=|c_{ij}|^2 S^*S.
+\end{equation}
+Both sides belong to $R$; the equality over its fraction field is an equality in $R$ itself. In particular there is no division by a possibly vanishing branch probability when reducing \eqref{eq:cleared}.
+
+Now reduce to $E$. Since $\widetilde c_{ij}$ is nonzero, so is its Hermitian square. Positivity of the source \emph{residue Gram rank}, rather than any positivity over $E$, implies from \eqref{eq:cleared} that $\widetilde p_i\ne0$. Consequently
+\[
+ \rank\bigl((\widetilde B_{ij}\widetilde S)^*
+                  \widetilde B_{ij}\widetilde S\bigr)
+       =\rank(\widetilde S^*\widetilde S).
+\]
+But the reduced branch equation and coordinate rank equality give
+\[
+ \rank(\widetilde B_{ij}\widetilde S\widetilde P_i)
+ =\rank(\widetilde T)
+ =\rank(\widetilde S)
+ =\rank(\widetilde B_{ij}\widetilde S).
+\]
+For an arbitrary matrix $V$ over $E$, if $\rank(VP)=\rank V$, then
+$\rank((VP)^*(VP))=\rank(V^*V)$. Indeed one inequality follows by multiplying by $P^*$ and $P$, and the reverse follows from $V=VPL'$ for some $L'$ over $E$. Apply this to the last display and the reduced branch equation. It forces equality of the source and target residue Gram ranks, a contradiction.
+\end{proof}
+
+The hypothesis is algebraic; over the finite field the Hermitian form may have isotropic vectors, so $\rank(\widetilde S^*\widetilde S)$ need not be the coordinate rank. No ordered-field reasoning is made after reduction.
+
+\begin{corollary}[Exact catalysts]\label{cor:catalyst}
+The obstruction of Lemma~\ref{lem:obstruction} is unchanged by tensoring both matrices with any finite normalized coefficient matrix $C$ over $R$, of any rectangular dimensions. If it also holds for $S^T,T^T$, exact one-way conversion is impossible in either orientation, even with such a catalyst.
+\end{corollary}
+\begin{proof}
+Over a field, the rank of a Kronecker product is the product of the ranks, including for rectangular matrices. Under conjugation-preserving reduction,
+\[
+ (\widetilde S\otimes\widetilde C)^*
+ (\widetilde S\otimes\widetilde C)
+  =(\widetilde S^*\widetilde S)\otimes(\widetilde C^*\widetilde C).
+\]
+The second factor has trace one in $E$ by normalization, hence positive rank. Therefore the unequal Gram ranks persist after tensoring, while coordinate rank equality over each field is preserved. Apply the lemma; transposing the coefficient convention treats the other direction.
+\end{proof}
+
+This argument applies to physical one-way Clifford--$T$ protocols: every primitive gate has entries in $\R$, and adjoining computational states, basis projections, finite products, tensor products and adjoints preserve ring entries. Refining all discards, the one-way circuit gives the two complete conditional Kraus lists used above; the absence of response communication is what permits the measuring party's list to be fixed independently of the responding party's private outcomes. A clean ancillary register may be inserted and removed in the refined branch maps. The normalization and pure-output refinement argument is independent of how large those registers are. A finite rectangular catalyst may be embedded into two local qubit registers by adjoining zero rows and columns and reindexing the computational bases. This preserves each original coefficient, sets all complementary coefficients to zero, and preserves the trace normalization; no full-rank or square-catalyst assumption is needed.
+
+\section{The strict-interior example}
+Let
+\[
+ U=\begin{pmatrix}
+ 0&2&1&-1\\0&1&4&3\\2&1&3&-2\\2&1&-3&0
+ \end{pmatrix},\quad
+ W=\begin{pmatrix}
+ 3&2&-3&3\\0&0&-1&-2\\3&0&2&3\\-2&1&0&1
+ \end{pmatrix},\quad
+ V=\begin{pmatrix}
+ 1&-4&1&-4\\-4&4&-2&2\\0&4&1&4\\-2&2&3&-2
+ \end{pmatrix}
+\]
+and set
+\[
+ X=U/8,\qquad Z=W/8,\qquad Y=V/(8\sqrt2).
+\]
+Their squared entry sums are $64,64,128$, respectively, and their determinants are $112,28,28$ before normalization, so the three states are normalized and full rank. Let $\lambda(M)$ denote the ordered spectrum of the normalized Gram of each displayed matrix.
+
+The following exact isolating intervals have integer endpoints divided by $1000$:
+\[
+\begin{array}{c|rrrr}
+ &\lambda_1&\lambda_2&\lambda_3&\lambda_4\\ \hline
+ X&(581,582)&(259,260)&(117,118)&(42,43)\\
+ Z&(638,639)&(244,245)&(114,115)&(2,3)\\
+ Y&(714,715)&(176,177)&(109,110)&(0,1)
+\end{array}
+\]
+For the corresponding integer matrix $M$ and squared entry sum $s$, the integer polynomial $\det(szI-1000M^TM)$ has opposite signs at each pair of endpoints. The intervals are disjoint, and degree four accounts for every eigenvalue. Thus the first and second proper sums of $X$ are strictly smaller than those of $Z$, and those of $Z$ strictly smaller than those of $Y$. For the third sum use trace one and the strict comparison of the bottom intervals. The second embedding changes only the sign of $Y$, so every spectral statement persists there.
+
+The reductions of $U$ and $V$ both have rank three, and their left and right kernels are one dimensional. Over $\F_7$ one may use the following nonzero generators:
+\[
+\begin{array}{c|cc|cc}
+ &\ker M&\ker M^T&\|\ker M\|^2&\|\ker M^T\|^2\\\hline
+ U&(1,1,1,3)^T&(1,5,0,0)^T&5&5\\
+ V&(1,4,3,4)^T&(1,5,6,1)^T&0&0
+\end{array}
+\]
+Rank three follows e.g. from nonzero $3\times3$ minors and the indicated kernels; the norms mean squared norms of the indicated generators modulo seven. The normalization factors are nonzero residue scalars. The image of $U$ is the orthogonal complement of a nonisotropic left kernel line; its restricted Hermitian form is nondegenerate of rank three. The image of $V$ is the orthogonal complement of an isotropic line; the radical of the restriction is this line and the restricted form has rank two. The transpose statements follow from the right kernels. Equivalently, in both orientations the residue Gram ranks of $X,Y$ are $3,2$, respectively. By Corollary~\ref{cor:catalyst}, the exact one-way impossibility therefore holds both ways and with every retained normalized pure $\R$-valued catalyst.
+
+For comparison, the integer gcds of the minors of orders $1,2,3,4$ of $U,V$ are $(1,1,2,112)$ and $(1,1,2,28)$; after inverting two their determinantal ideals coincide. The entries of $4M^TM-sI$ and $4MM^T-sI$ have gcd four in each case. Consequently the centered Gram ideals are units. Neither the complex Schmidt comparison nor these coefficient ideals can substitute for the residue Hermitian invariant. These are the data of the earlier strict four-dimensional obstruction \cite{prior}; the new catalyst proof uses Gram ranks and does not assume that a successful correcting operation is a unitary on its entire local space.
+
+\section{A finite exact opposite-direction protocol}
+We now prove positive conversion, rather than infer it from majorization or from the failure of an obstruction. The construction uses explicit, finite ring data. The accompanying archive includes the exact 948-record certificate and a standalone integer checker; no numerical search is part of the verification.
+
+\subsection{The complete certificate identities}
+For every stage let $(S,T)$ denote the source and target in the measuring-first coefficient convention. The two ordered stages are
+\[
+ (S_1,T_1)=(X,Z),\qquad (S_2,T_2)=(Z^T,Y^T).
+\]
+Thus the first stage has Alice measure and Bob correct; the second reverses the roles.
+
+For a stage the certificate supplies finitely many actual matrices $Q_j\in M_4(\R)$, scalars $c_j\in\R$, and totally positive real weights $r_j\in\mathbb Z[1/2,\sqrt2]$. Its identities are
+\begin{equation}\label{eq:certificate}
+\begin{gathered}
+ Q_j^*Q_j=Q_jQ_j^*=I,\\
+ A_j=c_j T Q_j S^{-1}\in M_4(\R),\\
+ A_j S=c_j T Q_j,\\
+ \sum_j r_j A_j^* A_j=I,\qquad
+ \sum_j r_j\bar c_jc_j=1.
+\end{gathered}
+\end{equation}
+The inverse in the definition is an ordinary rational-field inverse; the assertion that the resulting entries belong to $\R$ is verified separately, not presumed from this formula.
+
+The data represent every number by the four coefficients in $1,\sqrt2,i,i\sqrt2$, each a dyadic rational. Integer arithmetic with powers of two in the denominators checks every equation. The explicit matrix $A_j$ is computed using the adjugate of the source integer numerator and exact cancellation of all odd denominator factors. In particular the certificate does not replace physical Kraus entries by arbitrary rational complex approximations. Totally positive $a+b\sqrt2$ is tested by $a>0$ and $a^2>2b^2$. The stage sizes and exact scalar-square refinements are
+\[
+\begin{array}{c|rr}
+ &\text{directions}&\text{binary square terms}\\ \hline
+ X\longrightarrow Z&358&81,654\\
+ Z^T\longrightarrow Y^T&590&146,660
+\end{array}
+\]
+The square-term counts refer to a directly enumerated binary expansion, not a gate count or an optimal outcome count.
+
+For every weight the certificate supplies a compact scalar-square identity. In dyadic notation it has the form
+\[
+ r_j=(l+m\sqrt2)^2+(n\sqrt2)^2
+ +|z|(1+\operatorname{sgn}(z)\sqrt2)^2
+ +(x-|z|)+2(y-|z|),
+\]
+where $x-|z|,y-|z|$ are nonnegative dyadic rationals. Each nonnegative dyadic $N/2^e$ is a finite sum of dyadic squares: for each set binary bit $b$ of $N$, use one square $2^{(b-e)/2}$ when $b-e$ is even, and two equal squares $2^{(b-e-1)/2}$ when it is odd. All terms thus lie in the real subring, with factors $\sqrt2$ where required by the displayed identity. This verifies a finite list $q_{jk}$ with $r_j=\sum_k q_{jk}^2$. The Lean construction also uses a finite four-square refinement of nonnegative integers; its list length need not equal the binary expansion count.
+
+\begin{proposition}\label{prop:conversion}
+The data in \eqref{eq:certificate} yield a complete finite deterministic two-stage ring LOCC conversion from $X$ to $Y$.
+\end{proposition}
+\begin{proof}
+At each stage the measuring party uses the refined Kraus operator $q_{jk} A_j$. Its completeness follows from
+$\sum_{j,k}(q_{jk} A_j)^*(q_{jk} A_j)=\sum_j r_j A_j^*A_j=I$.
+Conditional on $(j,k)$, the other party applies the physical-local unitary $\bar Q_j$; its right action on the coefficient matrix is $Q_j^*$. Therefore
+\[
+ (q_{jk}A_j)S Q_j^*=q_{jk}c_j T.
+\]
+Every nonzero outcome produces the same normalized target. The total outcome probability is one by completeness; zero outcomes are permitted. The first instrument produces $Z$, and the second, on the transposed convention, produces $Y$. The composed branch scalars multiply and the conditional product effects form a complete separable instrument, as follows also by direct summation of the two completeness identities.
+\end{proof}
+
+This is an explicit witness to two-way existence, not a local-to-global existence proof resting on strong approximation, and not a SEP-only feasibility argument. The two directions cannot be collapsed into one while preserving the exact gate-ring requirement in Lemma~\ref{lem:obstruction}.
+
+\subsection{Exact physical implementation}
+The arithmetic characterization of exact Clifford--$T$ unitary synthesis with clean ancillas is due to Giles and Selinger \cite{giles}. For completeness, the verified construction uses the following concrete route. The arithmetic unit-column reduction works in $\mathbb Z[\omega]$ after choosing a common power of $\sqrt2$ denominator. The sixteen residues modulo two control the pairwise phase-and-Hadamard reduction; induction on the denominator exponent and the count of bad residues produces a normalized integral single-coordinate eighth-root phase. Repeated on orthogonal trailing columns, this gives a finite two-level matrix word sending any ring isometry to the initial-column embedding. These are the arithmetic reduction steps of \cite[Secs.~3--4]{giles}, verified for the actual amplitude ring and arbitrary rectangular finite isometries.
+
+The remaining physical reduction is not an assumption that multi-controlled gates are free. Exact gates are generated by $H,T,\mathrm{CNOT}$ alone. The Pauli $X$ is $HT^4H$. With $S=T^2$ the unitary $D=SH T^\dagger H S^\dagger$ satisfies $DXD^*=H$, so conjugating CNOT on its target realizes controlled $H$. The identity
+\[
+ 4abc=a+b+c-(a\oplus b)-(a\oplus c)-(b\oplus c)
+       +(a\oplus b\oplus c)
+ \quad(a,b,c\in\{0,1\})
+\]
+implements a controlled-controlled phase by seven $T$ or $T^\dagger$ parity phases with reversible parity computation. Conjugating its target by $H$ produces Toffoli. Finite Boolean basis-state predicates can then be reversibly computed into clean flags, used as controls of $H$, phase, or bit flip, and uncomputed. Arbitrary basis transpositions are implemented by a Hamming path; conjugating an edge operation by such transpositions gives arbitrary two-level gates. Complementary coordinates are fixed. All scratch wires are cleaned. These exact identities and their composition under arbitrary wire embeddings are present in the verified physical circuit language; no approximate gates are invoked.
+
+For a complete ring Kraus list $K_1,\ldots,K_r$, the stack
+\[
+       F=\begin{pmatrix}K_1\\\vdots\\K_r\end{pmatrix}
+       \quad\text{satisfies}\quad F^*F=I.
+\]
+Embed its rows in a finite bitstring space with distinct outcome flags, the initial flag being all-zero. Reverse the arithmetic isometry reduction and implement its physical two-level word with clean work registers. On any input vector $v$ the flag/data output is exactly $\sum_j |j\rangle\otimes K_jv$, with no amplitude in unused flag states, and the scratch registers cleaned. Measuring the flag realizes precisely the supplied Kraus family. The same construction realizes every conditional corrective ring unitary. Therefore the two complete coefficient-ring stages in Proposition~\ref{prop:conversion} are actual exact Clifford--$T$ stages. The required number of ancillary qubits is finite; optimizing that number or generating the enormous explicit gate lists is not part of the result. The verified complex-linear bridge also proves the stack identity and correcting action on arbitrary complex input vectors, not only on vectors whose coefficients lie in $\R$.
+
+\section{Higher dimensions and catalysts}
+Let $k\ge0$ and let $B_k=I_{2^k}/\sqrt{2^k}$. Define
+$X_{k+2}=X\otimes B_k$, $Y_{k+2}=Y\otimes B_k$, with intermediate $Z\otimes B_k$.
+Both local dimensions equal $4\cdot2^k=2^{k+2}$ and all entries remain in $\R$ (powers of $\sqrt2$ are invertible in this ring).
+
+Each original squared Schmidt coefficient is repeated $2^k$ times and divided by $2^k$. The ordered prefix gap between the two enlarged spectra is the piecewise-linear interpolation between the original prefix gaps at integer multiples of $2^k$; the endpoints of the full interval have zero gap, while every original proper prefix has positive gap. Each proper enlarged prefix therefore has positive gap, including on the first and last interpolation segments. The reasoning holds at both embeddings, and applies to both intermediate stages as well. Tensoring the exact protocol with identities leaves the normalized Bell factor untouched, and all physical implementations remain finite. The catalyst-resistant obstruction in Corollary~\ref{cor:catalyst} also applies to $B_k$ tensored with any further allowed normalized rectangular catalyst.
+
+This proves Theorem~\ref{thm:main}. It gives a strict separation between one-way and finite two-way exact conversion in every power-of-two local dimension above two, while leaving the general two-way classification open. The strictness assertion here uses uniform Bell factors; no strict majorization claim for arbitrary retained tensors is needed.
+
+\section{Formal verification and reproducibility}
+The exact certificate is the file \texttt{positive\_exact\_instrument.json}; the accompanying standalone standard-library checker \texttt{verify\_positive\_integer.py} reconstructs every matrix and coefficient identity just described, without importing the discovery or numerical round-and-repair programs. The corresponding exact source hashes are recorded in the reproducibility manifest. The checker must be run with assertions enabled. The finite certificate and its independent integer test are directly reproducible, and the verified two-stage existence in Lean uses all 948 direction records through 26 checked chunks.
+
+The Lean proof consists of 126 accepted modules using Lean 4.34.1 and its pinned Mathlib: 78 modules for the concrete ring instruments, residue obstruction, exact scalar refinement and strict spectra; 6 for the physical Bell spectra and generic isometry reduction; 12 for arithmetic cyclotomic unit-column and rectangular two-level synthesis; 23 for actual physical gate and clean-ancilla implementation, including the complex input semantics; and 7 for the physical named-wire branch lift, unified one-way endpoint, rectangular qubit-register padding and finite local-tree flattening. Each module has a strict compilation and native kernel replay receipt; all reported principal axiom inventories are the standard \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No numerical LP, strong approximation assumption, local-global decision theorem, supplied-rank hypothesis for the concrete pair, or unproved exact synthesis premise is used as a proof of the concrete existence endpoint.
+
+The following list identifies principal declarations rather than treating all classical statements about LOCC as formalized. Common namespace prefixes are omitted where unambiguous.
+\begin{itemize}
+\item Ring-normalized one-way obstruction: \texttt{deterministic\_oneway\_obstruction} (CompleteOneWayObstruction) and \texttt{arbitrary\_catalyst\_oneway\_impossible}.
+\item Actual both-orientation named-wire circuit no-go:\\\texttt{D4\_actual\_sender\_padded\_no\_oneway}, with the sender's physical branch $A$ and derived right action $A^T$, pure-density refinement, rectangular catalyst padding and amplitude lift. The local-tree endpoint \texttt{named\_flatten} verifies complete finite adaptive leaf families.
+\item Concrete complete two-stage list and strict spectra: \texttt{concrete\_strict\_two\_way} (StrictSeparationEndpoint), PositiveStage1, PositiveStage2 and ConcreteTwoWayEndpoint.
+\item Actual Bell-factor spectra:\\\texttt{concrete\_strict\_bell\_two\_way} and\\\texttt{bell\_finite\_cliffordT\_no\_oneway}.
+\item Arithmetic rectangular isometry: \texttt{OctCoeff.actual\_rectangular\_two\_level}.
+\item Physical finite complete instruments: \texttt{physical\_instrument}, PhysicalStageProtocol, ComplexInstrumentSound and ComplexCorrectionSound.
+\item Full physical constructive family:\\\texttt{bell\_physical\_strict\_two\_way} (PhysicalD4Endpoint).
+\end{itemize}
+The main end-to-end mathematical bridge is the complete physical circuit expression implementing both constructive stages, with actual H/T/CNOT and clean-work semantics. The untrusted proposal process and a minimal gate-count question are not formalized. The unified one-way negative endpoint uses actual named-wire physical sender and conditioned receiver branches, their complete refined instruments and the specified pure output density, for either orientation and arbitrary normalized finite rectangular coefficient-ring catalysts padded into local qubit registers. The finite local-tree theorem verifies arbitrary-depth, varying-fanout adaptive trees on a fixed padded register. The chronological rearrangement of a one-way protocol is expressed in the written argument; we do not claim a general compiler for arbitrary external classical randomization or every possible interleaved LOCC protocol syntax.
+
+\section*{Acknowledgement}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique.
+
+\begin{thebibliography}{9}
+\bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439. \href{https://doi.org/10.1103/PhysRevLett.83.436}{doi:10.1103/PhysRevLett.83.436}.
+\bibitem{lopopescu} H.-K. Lo and S. Popescu, Concentrating entanglement by local actions: beyond mean values, \emph{Phys. Rev. A} \textbf{63} (2001), 022301. \href{https://doi.org/10.1103/PhysRevA.63.022301}{doi:10.1103/PhysRevA.63.022301}.
+\bibitem{giles} B. Giles and P. Selinger, Exact synthesis of multiqubit Clifford+$T$ circuits, \emph{Phys. Rev. A} \textbf{87} (2013), 032332. \href{https://doi.org/10.1103/PhysRevA.87.032332}{doi:10.1103/PhysRevA.87.032332}.
+\bibitem{prior} A. R. Motavalli, Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure, research preprint (2026). \href{https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t}{Repository and manuscript}.
+\end{thebibliography}
+\end{document}

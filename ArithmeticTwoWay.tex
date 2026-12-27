@@ -1,10 +1,20 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
 \DeclareMathSizes{10}{10}{8}{6}
-\DeclareMathSizes{9}{9}{8}{6}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}
+\usepackage[hidelinks,pdfauthor={Ali Reza Motavalli},
+pdftitle={Exact Clifford–T entanglement conversion can require two-way classical communication}]{hyperref}
 \setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -15,14 +25,16 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\g}{\overline{\phantom{a}}}
 \title{Exact Clifford--T entanglement conversion can require two-way classical communication}
-\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: 0009-0002-7640-125X.}}
-\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}\\[14pt]\small\itshape For Zohre\\[8pt]}
+\date{Revised 27 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For unrestricted complex bipartite pure-state transformations, finite deterministic local conversion can be reduced to one-way classical communication. Exact implementation over the Clifford--$T$ gate ring changes this conclusion. We exhibit normalized full-rank states in local dimension four with all proper majorization inequalities strict in both real embeddings, connected by a finite deterministic two-stage protocol with opposite communication directions, but not by any finite one-way protocol in either orientation. The one-way obstruction persists after adjoining any normalized pure coefficient-ring catalyst, of arbitrary finite rectangular size, returned exactly and uncorrelated. The obstruction uses Hermitian reduced-Gram ranks over a conjugation-stable residue field, rather than complex Schmidt spectra or coefficient Smith ideals. The two-way construction uses an explicit finite exact instrument through a normalized intermediate state, with 948 direction records and positive scalar-square refinement. Tensoring with normalized Bell states extends the strict separation to every local dimension $2^n$, $n\ge2$. The concrete identities, catalyst-resistant one-way obstruction, strict physical spectra, finite complete instruments and clean-ancilla Clifford--$T$ implementation of both stages are checked in Lean, including finite named-wire gate semantics, arbitrary rectangular catalyst padding and the complex amplitude interpretation. The result concerns finite exact gate-ring conversion, not approximate or unrestricted complex-valued LOCC.
 \end{abstract}
+
+\noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini provided mathematical critique of the original work. OpenAI Codex assisted with citation review, the clarification of branch normalization, editing and typesetting.
 
 \section{Introduction}
 For pure bipartite states, Nielsen's theorem \cite{nielsen} characterizes deterministic conversion by majorization of the ordered squared Schmidt coefficients. Lo and Popescu \cite{lopopescu} show how a general complex pure-state manipulation can be reduced to a one-way procedure. These theorems allow arbitrary complex local operations; imposing that every physical gate be realized exactly in a discrete universal gate set is a different requirement. In particular, the Clifford--$T$ set is approximately universal but its exact matrix entries belong to a specified number ring \cite{giles}.
@@ -38,7 +50,7 @@ Let
 \]
 The two embeddings of the real subfield send $\sqrt2$ to $\pm\sqrt2$ and fix $i$. A star denotes conjugate transpose for matrices, overline denotes complex conjugation, and superscript $T$ is transpose. For a coefficient matrix $M$ let $|M\rangle=\sum_{ab}M_{ab}|a\rangle|b\rangle$; its normalization is $\tr(M^*M)=1$. A physical product action $A\otimes B$ acts by $M\mapsto AMB^T$.
 
-The physical model permits arbitrary finite circuits in $H,T,\mathrm{CNOT}$, local ancillary qubits prepared in $|0\rangle$, computational-basis measurements, refined outcomes and discards, and finite classical outcome-dependent circuit selection. All amplitudes and conditional branch entries lie in $\R$. A deterministic transformation means the designated output has exactly the specified normalized pure density. One-way communication can have many messages within the same direction, but no response from the recipient; local instruments are allowed arbitrary finite refinements, not just a single measurement and unitary correction. We do not assert a classification with arbitrary extra external complex states or a general interleaved protocol-language theorem.
+The physical model permits arbitrary finite circuits in $H,T,\mathrm{CNOT}$, local ancillary qubits prepared in $|0\rangle$, computational-basis measurements, refined outcomes and discards, and finite classical outcome-dependent circuit selection. The gates and the Kraus matrices of each refined branch have entries in $\R$. For inputs over $\R$, the \emph{unnormalized} branch amplitudes also lie in $\R$. Normalizing a nonzero branch can take its amplitudes outside $\R$. A deterministic transformation means the designated output has exactly the specified normalized pure density. One-way communication can have many messages within the same direction, but no response from the recipient; local instruments are allowed arbitrary finite refinements, not just a single measurement and unitary correction. We do not assert a classification with arbitrary extra external complex states or a general interleaved protocol-language theorem.
 
 \paragraph{Main result.}
 Here is the separation in a form that also fixes its catalyst and dimensional scope.
@@ -68,7 +80,7 @@ Let $S,T$ be normalized coefficient matrices over $R$ of the same ordinary matri
  0<\rank(\widetilde S^*\widetilde S)
  \ne\rank(\widetilde T^*\widetilde T),
 \]
-a finite deterministic one-way instrument, with the right party measuring and the left party responding, is impossible. The instrument is allowed arbitrary complete conditional Kraus lists.
+a finite deterministic one-way instrument, with the right party measuring and the left party responding, is impossible. Both parties use refined Kraus matrices over $R$, with arbitrary complete conditional lists over $R$ allowed.
 \end{lemma}
 \begin{proof}
 Write $P_i$ for the transpose of the measuring party's refined Kraus matrix and $B_{ij}$ for the responding party's conditional Kraus matrix. They are allowed rectangular, with appropriate dimensions. Completeness is
@@ -220,7 +232,7 @@ Conditional on $(j,k)$, the other party applies the physical-local unitary $\bar
 \[
  (q_{jk}A_j)S Q_j^*=q_{jk}c_j T.
 \]
-Every nonzero outcome produces the same normalized target. The total outcome probability is one by completeness; zero outcomes are permitted. The first instrument produces $Z$, and the second, on the transposed convention, produces $Y$. The composed branch scalars multiply and the conditional product effects form a complete separable instrument, as follows also by direct summation of the two completeness identities.
+After normalization, every nonzero outcome gives the same target density. The total outcome probability is one by completeness; zero outcomes are permitted. The first instrument produces $Z$, and the second, on the transposed convention, produces $Y$. The composed branch scalars multiply and the conditional product effects form a complete separable instrument, as follows also by direct summation of the two completeness identities.
 \end{proof}
 
 This is an explicit witness to two-way existence, not a local-to-global existence proof resting on strong approximation, and not a SEP-only feasibility argument. The two directions cannot be collapsed into one while preserving the exact gate-ring requirement in Lemma~\ref{lem:obstruction}.
@@ -269,15 +281,10 @@ The following list identifies principal declarations rather than treating all cl
 \end{itemize}
 The main end-to-end mathematical bridge is the complete physical circuit expression implementing both constructive stages, with actual H/T/CNOT and clean-work semantics. The untrusted proposal process and a minimal gate-count question are not formalized. The unified one-way negative endpoint uses actual named-wire physical sender and conditioned receiver branches, their complete refined instruments and the specified pure output density, for either orientation and arbitrary normalized finite rectangular coefficient-ring catalysts padded into local qubit registers. The finite local-tree theorem verifies arbitrary-depth, varying-fanout adaptive trees on a fixed padded register. The chronological rearrangement of a one-way protocol is expressed in the written argument; we do not claim a general compiler for arbitrary external classical randomization or every possible interleaved LOCC protocol syntax.
 
-\section*{Acknowledgement}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique.
-
 \begin{thebibliography}{9}
 \bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439. \href{https://doi.org/10.1103/PhysRevLett.83.436}{doi:10.1103/PhysRevLett.83.436}.
 \bibitem{lopopescu} H.-K. Lo and S. Popescu, Concentrating entanglement by local actions: beyond mean values, \emph{Phys. Rev. A} \textbf{63} (2001), 022301. \href{https://doi.org/10.1103/PhysRevA.63.022301}{doi:10.1103/PhysRevA.63.022301}.
 \bibitem{giles} B. Giles and P. Selinger, Exact synthesis of multiqubit Clifford+$T$ circuits, \emph{Phys. Rev. A} \textbf{87} (2013), 032332. \href{https://doi.org/10.1103/PhysRevA.87.032332}{doi:10.1103/PhysRevA.87.032332}.
-\bibitem{prior} A. R. Motavalli, Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure, research preprint (2026). \href{https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t}{Repository and manuscript}.
+\bibitem{prior} A. R. Motavalli, Arithmetic Nielsen conversion: decidability for qubits and higher-dimensional structure, research preprint (2026). \href{https://github.com/alirezmota-zo/arithmetic-nielsen-clifford-t/blob/bde007453459897b426c66af37747f076821fd52/ArithmeticNielsen.pdf}{Manuscript of 26 December 2026}.
 \end{thebibliography}
 \end{document}

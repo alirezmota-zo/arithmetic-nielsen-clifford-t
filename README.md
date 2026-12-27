@@ -6,9 +6,11 @@
 
 ## Exact Clifford–T entanglement conversion can require two-way classical communication
 
-26 December 2026 · [PDF](ArithmeticTwoWay.pdf) · [LaTeX source](ArithmeticTwoWay.tex) · [Reproducibility archive](ArithmeticTwoWay-source-and-checks.zip) · [ORCID](https://orcid.org/0009-0002-7640-125X)
+27 December 2026 · [PDF](ArithmeticTwoWay.pdf) · [LaTeX source](ArithmeticTwoWay.tex) · [Reproducibility archive](ArithmeticTwoWay-source-and-checks.zip) · [ORCID](https://orcid.org/0009-0002-7640-125X)
 
 The explicit strict-majorization four-dimensional pair in the earlier paper is now resolved: it admits a finite two-stage deterministic exact Clifford–T protocol with opposite communication directions (and hence a separable instrument), yet no finite one-way protocol in either orientation, even with an arbitrary normalized rectangular exact-return pure coefficient-ring catalyst. Hermitian reduced-Gram ranks modulo a conjugation-stable prime over seven identify the obstruction; tensoring with normalized Bell states extends the separation to all local dimensions $2^n$, for n ≥ 2.
+
+The 27 December revision clarifies the coefficient ring in the two-way paper. Both parties' refined Kraus matrices have entries in the ring. For inputs over the ring, the unnormalized branch amplitudes stay in it. Normalizing a branch can introduce amplitudes outside it. Each successful branch gives the specified target density after normalization.
 
 The companion archive includes 126 accepted Lean modules, strict compilation and native kernel replay receipts, exact integer certificates and reproducibility instructions. The formalized endpoints cover named-wire physical instruments, clean ancillary synthesis, catalyst padding and local-tree flattening. The chronological rearrangement of a one-way protocol is a written proof, not a general compiler for arbitrary interleaved LOCC syntax.
 
@@ -35,15 +37,13 @@ See [VERIFICATION.md](VERIFICATION.md) and the archive's instructions for the pi
 
 ## Author contribution and assistance
 
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-**AI assistance.**  OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed research preprint; the manuscripts are open to critical scrutiny.
+**Use of AI.** The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique of both original manuscripts and refinement of the Arithmetic Nielsen study. OpenAI Codex assisted with the editorial revisions, citation review, clarification of branch normalization and typesetting.
 
 Original materials are licensed under CC BY 4.0; see [LICENSE](LICENSE).
 
 ## Revision record
 
-OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
+The [26 December record](REVISION-2026-12-26.md) describes that revision. The 27 December clarification concerns the two-way paper. Its Lean sources and replay records are unchanged.
 
 ---
 
